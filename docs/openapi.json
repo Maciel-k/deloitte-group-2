@@ -1,0 +1,2827 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/kpis/units-per-order": {
+      "get": {
+        "operationId": "UnitsPerOrderController_get",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Início do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Fim do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-28",
+              "type": "string"
+            }
+          },
+          {
+            "name": "product",
+            "required": false,
+            "in": "query",
+            "description": "Referência de produto",
+            "schema": {
+              "example": "P001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "abcClass",
+            "required": false,
+            "in": "query",
+            "description": "Classe ABC calculada (fixa para o período completo)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnitsPerOrderResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Unidades por pedido: média, mediana e p90 (PN3, perfil do pedido)",
+        "tags": [
+          "indicadores"
+        ]
+      }
+    },
+    "/kpis/orders-per-wave": {
+      "get": {
+        "operationId": "OrdersPerWaveController_get",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Início do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Fim do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-28",
+              "type": "string"
+            }
+          },
+          {
+            "name": "product",
+            "required": false,
+            "in": "query",
+            "description": "Referência de produto",
+            "schema": {
+              "example": "P001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "abcClass",
+            "required": false,
+            "in": "query",
+            "description": "Classe ABC calculada (fixa para o período completo)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrdersPerWaveResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Pedidos por onda: média de pedidos distintos por onda, % de pedidos partidos e distribuição (KPI 3, PN1)",
+        "tags": [
+          "indicadores"
+        ]
+      }
+    },
+    "/filters/scopes": {
+      "get": {
+        "operationId": "FilterScopesController_get",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Início do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Fim do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-28",
+              "type": "string"
+            }
+          },
+          {
+            "name": "product",
+            "required": false,
+            "in": "query",
+            "description": "Referência de produto",
+            "schema": {
+              "example": "P001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "abcClass",
+            "required": false,
+            "in": "query",
+            "description": "Classe ABC calculada (fixa para o período completo)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilterScopesResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Efeito dos filtros nas três semânticas: linhas, pedidos que contêm, ondas que contêm",
+        "tags": [
+          "filtros"
+        ]
+      }
+    },
+    "/kpis/abc": {
+      "get": {
+        "operationId": "AbcController_get",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Início do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Fim do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-28",
+              "type": "string"
+            }
+          },
+          {
+            "name": "product",
+            "required": false,
+            "in": "query",
+            "description": "Referência de produto",
+            "schema": {
+              "example": "P001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "abcClass",
+            "required": false,
+            "in": "query",
+            "description": "Classe ABC calculada (fixa para o período completo)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbcResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "ABC calculada: curva por referência, classes fixas e coincidência com a ABCCOD (KPI 1)",
+        "tags": [
+          "indicadores"
+        ]
+      }
+    },
+    "/kpis/sector-share": {
+      "get": {
+        "operationId": "SectorShareController_get",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Início do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Fim do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-28",
+              "type": "string"
+            }
+          },
+          {
+            "name": "product",
+            "required": false,
+            "in": "query",
+            "description": "Referência de produto",
+            "schema": {
+              "example": "P001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "abcClass",
+            "required": false,
+            "in": "query",
+            "description": "Classe ABC calculada (fixa para o período completo)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SectorShareResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Participação por setor: unidades por Sector ÷ unidades totais (KPI 4, com aviso de setor único)",
+        "tags": [
+          "indicadores"
+        ]
+      }
+    },
+    "/kpis/multi-sector-orders": {
+      "get": {
+        "operationId": "MultiSectorOrdersController_get",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Início do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Fim do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-28",
+              "type": "string"
+            }
+          },
+          {
+            "name": "product",
+            "required": false,
+            "in": "query",
+            "description": "Referência de produto",
+            "schema": {
+              "example": "P001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "abcClass",
+            "required": false,
+            "in": "query",
+            "description": "Classe ABC calculada (fixa para o período completo)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MultiSectorOrdersResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Pedidos multissetor: % de pedidos com mais de um Sector (KPI 5, com aviso de setor único)",
+        "tags": [
+          "indicadores"
+        ]
+      }
+    },
+    "/kpis/reference-dispersion": {
+      "get": {
+        "operationId": "LocationKpisController_getDispersion",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Início do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Fim do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-28",
+              "type": "string"
+            }
+          },
+          {
+            "name": "product",
+            "required": false,
+            "in": "query",
+            "description": "Referência de produto",
+            "schema": {
+              "example": "P001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "abcClass",
+            "required": false,
+            "in": "query",
+            "description": "Classe ABC calculada (fixa para o período completo)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReferenceDispersionResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Dispersão por referência: localizações e corredores distintos nos picks do layout e mediana entre referências (AC37, PN2)",
+        "tags": [
+          "indicadores"
+        ]
+      }
+    },
+    "/kpis/never-picked": {
+      "get": {
+        "operationId": "LocationKpisController_getNeverPicked",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Início do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Fim do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-28",
+              "type": "string"
+            }
+          },
+          {
+            "name": "product",
+            "required": false,
+            "in": "query",
+            "description": "Referência de produto",
+            "schema": {
+              "example": "P001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "abcClass",
+            "required": false,
+            "in": "query",
+            "description": "Classe ABC calculada (fixa para o período completo)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NeverPickedResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "% de localizações dos níveis 1–2 do layout sem nenhum pick (AC38, PN2)",
+        "tags": [
+          "indicadores"
+        ]
+      }
+    },
+    "/kpis/level-picks": {
+      "get": {
+        "operationId": "LocationKpisController_getLevelPicks",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Início do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Fim do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-28",
+              "type": "string"
+            }
+          },
+          {
+            "name": "product",
+            "required": false,
+            "in": "query",
+            "description": "Referência de produto",
+            "schema": {
+              "example": "P001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "abcClass",
+            "required": false,
+            "in": "query",
+            "description": "Classe ABC calculada (fixa para o período completo)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LevelPicksResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Picks por nível z (só layout) e % de localizações de todos os níveis 1–4 sem nenhum pick (AC-E2, PN2)",
+        "tags": [
+          "indicadores"
+        ]
+      }
+    },
+    "/kpis/location-pareto": {
+      "get": {
+        "operationId": "LocationKpisController_getLocationPareto",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Início do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Fim do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-28",
+              "type": "string"
+            }
+          },
+          {
+            "name": "product",
+            "required": false,
+            "in": "query",
+            "description": "Referência de produto",
+            "schema": {
+              "example": "P001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "abcClass",
+            "required": false,
+            "in": "query",
+            "description": "Classe ABC calculada (fixa para o período completo)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationParetoResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Pareto de picks por localização do layout, com % acumulada; o balde fora do layout fica excluído (AC-E3, PN2)",
+        "tags": [
+          "indicadores"
+        ]
+      }
+    },
+    "/kpis/aisle-picks": {
+      "get": {
+        "operationId": "LocationKpisController_getAislePicks",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Início do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Fim do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-28",
+              "type": "string"
+            }
+          },
+          {
+            "name": "product",
+            "required": false,
+            "in": "query",
+            "description": "Referência de produto",
+            "schema": {
+              "example": "P001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "abcClass",
+            "required": false,
+            "in": "query",
+            "description": "Classe ABC calculada (fixa para o período completo)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AislePicksResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Picks por corredor (só layout) e balde fora do layout com contagem e % (AC16, PN2)",
+        "tags": [
+          "indicadores"
+        ]
+      }
+    },
+    "/kpis/location-detail": {
+      "get": {
+        "operationId": "LocationKpisController_getDetail",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Início do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Fim do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-28",
+              "type": "string"
+            }
+          },
+          {
+            "name": "product",
+            "required": false,
+            "in": "query",
+            "description": "Referência de produto",
+            "schema": {
+              "example": "P001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "abcClass",
+            "required": false,
+            "in": "query",
+            "description": "Classe ABC calculada (fixa para o período completo)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          },
+          {
+            "name": "aisle",
+            "required": false,
+            "in": "query",
+            "description": "Corredor selecionado: uma letra A–R (glossário)",
+            "schema": {
+              "example": "A",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationDetailResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Detalhe da seleção (referência e/ou corredor): referências e ondas, sem pedidos (AC16)",
+        "tags": [
+          "indicadores"
+        ]
+      }
+    },
+    "/kpis/multi-aisle-waves": {
+      "get": {
+        "operationId": "LocationKpisController_getMultiAisle",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Início do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Fim do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-28",
+              "type": "string"
+            }
+          },
+          {
+            "name": "product",
+            "required": false,
+            "in": "query",
+            "description": "Referência de produto",
+            "schema": {
+              "example": "P001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "abcClass",
+            "required": false,
+            "in": "query",
+            "description": "Classe ABC calculada (fixa para o período completo)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MultiAisleWavesResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "% de ondas com mais de um corredor, por onda e só com picks do layout (AC39, PN1 e PN2)",
+        "tags": [
+          "indicadores"
+        ]
+      }
+    },
+    "/kpis/trend": {
+      "get": {
+        "operationId": "TrendController_getTrend",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Início do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Fim do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-28",
+              "type": "string"
+            }
+          },
+          {
+            "name": "product",
+            "required": false,
+            "in": "query",
+            "description": "Referência de produto",
+            "schema": {
+              "example": "P001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "abcClass",
+            "required": false,
+            "in": "query",
+            "description": "Classe ABC calculada (fixa para o período completo)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          },
+          {
+            "name": "level",
+            "required": false,
+            "in": "query",
+            "description": "Nível da série",
+            "schema": {
+              "default": "month",
+              "type": "string",
+              "enum": [
+                "month",
+                "week",
+                "day"
+              ]
+            }
+          },
+          {
+            "name": "periodFrom",
+            "required": false,
+            "in": "query",
+            "description": "Início da janela do drill-down (o mês ou a semana escolhidos), AAAA-MM-DD",
+            "schema": {
+              "example": "2023-02-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "periodTo",
+            "required": false,
+            "in": "query",
+            "description": "Fim da janela do drill-down, AAAA-MM-DD",
+            "schema": {
+              "example": "2023-02-28",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrendResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Série mensal, semanal ou diária; totais por dia com atividade, rácios sem normalização; períodos parciais marcados (AC14, AC15, AC42, PN4)",
+        "tags": [
+          "indicadores"
+        ]
+      }
+    },
+    "/kpis/reconciliation": {
+      "get": {
+        "operationId": "TrendController_getReconciliation",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Início do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Fim do período (data de criação do pedido), AAAA-MM-DD, inclusivo",
+            "schema": {
+              "example": "2023-02-28",
+              "type": "string"
+            }
+          },
+          {
+            "name": "product",
+            "required": false,
+            "in": "query",
+            "description": "Referência de produto",
+            "schema": {
+              "example": "P001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "abcClass",
+            "required": false,
+            "in": "query",
+            "description": "Classe ABC calculada (fixa para o período completo)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReconciliationResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Reconciliação encomendas vs picking: unidades sem picking e unidades em ondas sem picking (AC17, PN4)",
+        "tags": [
+          "indicadores"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "API do dashboard de operações do armazém",
+    "description": "Indicadores calculados no servidor, sobre a camada limpa (ADR 0007).",
+    "version": "0.1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "schemas": {
+      "PeriodWindow": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "example": "2023-02-28",
+            "description": "Primeiro dia, AAAA-MM-DD, inclusivo"
+          },
+          "to": {
+            "type": "string",
+            "example": "2023-02-28",
+            "description": "Último dia, AAAA-MM-DD, inclusivo"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ]
+      },
+      "Comparison": {
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "description": "Há período comparável?"
+          },
+          "label": {
+            "type": "string",
+            "description": "Texto da comparação, ou \"sem período comparável\"",
+            "example": "sem período comparável"
+          },
+          "previous": {
+            "type": "number",
+            "nullable": true,
+            "description": "Valor do período anterior (normalizado se normalized = true); null se não comparável"
+          },
+          "previousPeriod": {
+            "nullable": true,
+            "description": "Período anterior usado; null se não comparável",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PeriodWindow"
+              }
+            ]
+          },
+          "normalized": {
+            "type": "boolean",
+            "description": "Verdadeiro se o valor é um total normalizado por dia com atividade; falso para rácios"
+          },
+          "changePct": {
+            "type": "number",
+            "nullable": true,
+            "description": "Variação percentual face ao período anterior; null se o anterior é 0 ou não comparável"
+          }
+        },
+        "required": [
+          "available",
+          "label"
+        ]
+      },
+      "AppliedRule": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "linhas",
+              "pedidos_que_contem",
+              "ondas_que_contem",
+              "nao_aplicavel"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "description": "Rótulo da regra, para mostrar na interface"
+          }
+        },
+        "required": [
+          "code",
+          "label"
+        ]
+      },
+      "DistributionBucket": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "example": "6 a 10",
+            "description": "Faixa"
+          },
+          "count": {
+            "type": "number",
+            "description": "Entidades na faixa (pedidos no KPI 2, ondas no KPI 3)"
+          },
+          "sharePct": {
+            "type": "number",
+            "description": "Percentagem das entidades da distribuição, em %"
+          }
+        },
+        "required": [
+          "label",
+          "count",
+          "sharePct"
+        ]
+      },
+      "UnitsPerOrderDetails": {
+        "type": "object",
+        "properties": {
+          "orders": {
+            "type": "number",
+            "description": "Pedidos distintos no filtro"
+          },
+          "units": {
+            "type": "number",
+            "description": "Soma de quantity (unidades encomendadas)"
+          },
+          "median": {
+            "type": "number",
+            "nullable": true,
+            "description": "Mediana das unidades por pedido"
+          },
+          "p90": {
+            "type": "number",
+            "nullable": true,
+            "description": "Percentil 90 (interpolação linear) das unidades por pedido"
+          },
+          "distribution": {
+            "description": "Pedidos por faixa de unidades, com todas as faixas (0 incluído)",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DistributionBucket"
+            }
+          }
+        },
+        "required": [
+          "orders",
+          "units",
+          "median",
+          "p90",
+          "distribution"
+        ]
+      },
+      "UnitsPerOrderResponse": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "nullable": true,
+            "description": "Soma de quantity ÷ pedidos distintos; null se não há dados"
+          },
+          "unit": {
+            "type": "string",
+            "example": "unidades por pedido"
+          },
+          "comparison": {
+            "$ref": "#/components/schemas/Comparison"
+          },
+          "context": {
+            "type": "string",
+            "description": "Linha de contexto"
+          },
+          "limitation": {
+            "type": "string",
+            "description": "Limitação que afeta a leitura do indicador"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/AppliedRule"
+          },
+          "sentence": {
+            "type": "string",
+            "description": "Frase de interpretação, gerada dos valores; neutra com menos de 30 pedidos"
+          },
+          "empty": {
+            "type": "boolean",
+            "description": "Verdadeiro quando o filtro não devolve dados"
+          },
+          "details": {
+            "$ref": "#/components/schemas/UnitsPerOrderDetails"
+          }
+        },
+        "required": [
+          "value",
+          "unit",
+          "comparison",
+          "context",
+          "limitation",
+          "rule",
+          "sentence",
+          "empty",
+          "details"
+        ]
+      },
+      "OrdersPerWaveDetails": {
+        "type": "object",
+        "properties": {
+          "waves": {
+            "type": "number",
+            "description": "Ondas no filtro (com pelo menos um pedido)"
+          },
+          "orders": {
+            "type": "number",
+            "description": "Pedidos distintos nessas ondas"
+          },
+          "splitOrders": {
+            "type": "number",
+            "description": "Pedidos distintos que estão em mais de uma onda do período"
+          },
+          "splitPct": {
+            "type": "number",
+            "nullable": true,
+            "description": "Pedidos partidos ÷ pedidos distintos, em %; null se não há pedidos"
+          },
+          "distribution": {
+            "description": "Ondas por faixa de pedidos, com todas as faixas",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DistributionBucket"
+            }
+          }
+        },
+        "required": [
+          "waves",
+          "orders",
+          "splitOrders",
+          "splitPct",
+          "distribution"
+        ]
+      },
+      "OrdersPerWaveResponse": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "nullable": true,
+            "description": "Média, sobre as ondas, dos pedidos distintos de cada onda; null se não há dados"
+          },
+          "unit": {
+            "type": "string",
+            "example": "pedidos por onda"
+          },
+          "comparison": {
+            "$ref": "#/components/schemas/Comparison"
+          },
+          "context": {
+            "type": "string",
+            "description": "Linha de contexto"
+          },
+          "limitation": {
+            "type": "string",
+            "description": "Limitação que afeta a leitura do indicador"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/AppliedRule"
+          },
+          "sentence": {
+            "type": "string",
+            "description": "Frase de interpretação, gerada dos valores; neutra com menos de 30 pedidos ou ondas"
+          },
+          "empty": {
+            "type": "boolean",
+            "description": "Verdadeiro quando o filtro não devolve dados"
+          },
+          "details": {
+            "$ref": "#/components/schemas/OrdersPerWaveDetails"
+          }
+        },
+        "required": [
+          "value",
+          "unit",
+          "comparison",
+          "context",
+          "limitation",
+          "rule",
+          "sentence",
+          "empty",
+          "details"
+        ]
+      },
+      "LinesScope": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "$ref": "#/components/schemas/AppliedRule"
+          },
+          "units": {
+            "type": "number",
+            "description": "Unidades das linhas que casam com o filtro"
+          }
+        },
+        "required": [
+          "rule",
+          "units"
+        ]
+      },
+      "OrdersScope": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "$ref": "#/components/schemas/AppliedRule"
+          },
+          "orders": {
+            "type": "number",
+            "description": "Pedidos distintos que contêm o produto/classe"
+          },
+          "units": {
+            "type": "number",
+            "description": "Unidades de todas as linhas desses pedidos"
+          },
+          "unitsPerOrder": {
+            "type": "number",
+            "nullable": true,
+            "description": "Unidades ÷ pedidos; null sem pedidos"
+          }
+        },
+        "required": [
+          "rule",
+          "orders",
+          "units",
+          "unitsPerOrder"
+        ]
+      },
+      "WavesScope": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "$ref": "#/components/schemas/AppliedRule"
+          },
+          "waves": {
+            "type": "number",
+            "description": "Ondas que contêm o produto/classe"
+          },
+          "orders": {
+            "type": "number",
+            "description": "Pedidos distintos dessas ondas (todos, não só os que contêm)"
+          },
+          "units": {
+            "type": "number",
+            "description": "Unidades encomendadas dessas ondas"
+          },
+          "picks": {
+            "type": "number",
+            "description": "Picks (linhas de Picking_Wave) dessas ondas"
+          }
+        },
+        "required": [
+          "rule",
+          "waves",
+          "orders",
+          "units",
+          "picks"
+        ]
+      },
+      "FilterScopesResponse": {
+        "type": "object",
+        "properties": {
+          "empty": {
+            "type": "boolean",
+            "description": "Verdadeiro quando o filtro não devolve dados (sem dados para este filtro)"
+          },
+          "lines": {
+            "description": "Visuais de produto: filtram as linhas",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LinesScope"
+              }
+            ]
+          },
+          "orders": {
+            "description": "Visuais de pedido: pedidos que contêm",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrdersScope"
+              }
+            ]
+          },
+          "waves": {
+            "description": "Visuais por onda: ondas que contêm",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WavesScope"
+              }
+            ]
+          }
+        },
+        "required": [
+          "empty",
+          "lines",
+          "orders",
+          "waves"
+        ]
+      },
+      "AbcClassRow": {
+        "type": "object",
+        "properties": {
+          "abcClass": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "references": {
+            "type": "number",
+            "description": "Referências da classe"
+          },
+          "units": {
+            "type": "number",
+            "description": "Unidades encomendadas da classe"
+          },
+          "sharePct": {
+            "type": "number",
+            "description": "Participação da classe nas unidades totais, em %"
+          }
+        },
+        "required": [
+          "abcClass",
+          "references",
+          "units",
+          "sharePct"
+        ]
+      },
+      "AbcPoint": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string"
+          },
+          "rank": {
+            "type": "number",
+            "description": "Posição na ordem decrescente de unidades (empate: Reference ascendente)"
+          },
+          "units": {
+            "type": "number",
+            "description": "Unidades encomendadas da referência"
+          },
+          "cumPct": {
+            "type": "number",
+            "description": "Percentagem acumulada até esta referência (inclusive), em %"
+          },
+          "abcClass": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ],
+            "description": "Classe calculada (ADR 0003)"
+          },
+          "abcCod": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "A",
+              "B",
+              "C",
+              null
+            ],
+            "description": "ABCCOD fornecida em Product; null se a referência não está em Product"
+          }
+        },
+        "required": [
+          "reference",
+          "rank",
+          "units",
+          "cumPct",
+          "abcClass",
+          "abcCod"
+        ]
+      },
+      "AbcDetails": {
+        "type": "object",
+        "properties": {
+          "references": {
+            "type": "number",
+            "description": "Referências classificadas (com ou sem encomendas)"
+          },
+          "withAbcCod": {
+            "type": "number",
+            "description": "Referências com ABCCOD fornecida"
+          },
+          "matches": {
+            "type": "number",
+            "description": "Referências em que a ABCCOD coincide com a classe calculada"
+          },
+          "classes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AbcClassRow"
+            }
+          },
+          "curve": {
+            "description": "Curva ABC: uma linha por referência, por ordem de rank",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AbcPoint"
+            }
+          }
+        },
+        "required": [
+          "references",
+          "withAbcCod",
+          "matches",
+          "classes",
+          "curve"
+        ]
+      },
+      "AbcResponse": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "nullable": true,
+            "description": "Referências em que a ABCCOD coincide com a classe calculada; null se não há dados"
+          },
+          "unit": {
+            "type": "string",
+            "example": "referências com ABCCOD igual à classe calculada"
+          },
+          "comparison": {
+            "$ref": "#/components/schemas/Comparison"
+          },
+          "context": {
+            "type": "string",
+            "description": "Linha de contexto"
+          },
+          "limitation": {
+            "type": "string",
+            "description": "Limitação: a ABCCOD fornecida diverge do volume encomendado"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/AppliedRule"
+          },
+          "sentence": {
+            "type": "string",
+            "description": "Frase de interpretação, gerada dos valores calculados"
+          },
+          "empty": {
+            "type": "boolean",
+            "description": "Verdadeiro quando não há referências classificadas"
+          },
+          "details": {
+            "$ref": "#/components/schemas/AbcDetails"
+          }
+        },
+        "required": [
+          "value",
+          "unit",
+          "comparison",
+          "context",
+          "limitation",
+          "rule",
+          "sentence",
+          "empty",
+          "details"
+        ]
+      },
+      "SectorShare": {
+        "type": "object",
+        "properties": {
+          "sector": {
+            "type": "string",
+            "example": "PF",
+            "description": "Setor (Sector de Product, sem espaços)"
+          },
+          "units": {
+            "type": "number",
+            "description": "Unidades encomendadas do setor"
+          },
+          "sharePct": {
+            "type": "number",
+            "description": "Unidades do setor ÷ unidades totais do filtro, em %"
+          }
+        },
+        "required": [
+          "sector",
+          "units",
+          "sharePct"
+        ]
+      },
+      "SectorShareDetails": {
+        "type": "object",
+        "properties": {
+          "lines": {
+            "type": "number",
+            "description": "Linhas de encomenda no filtro"
+          },
+          "orders": {
+            "type": "number",
+            "description": "Pedidos distintos no filtro; a frase fica neutra com menos de 30 (ADR 0007)"
+          },
+          "totalUnits": {
+            "type": "number",
+            "description": "Soma de quantity no filtro (com e sem setor)"
+          },
+          "topSector": {
+            "type": "string",
+            "nullable": true,
+            "description": "Setor com mais unidades; null se não há unidades"
+          },
+          "unassignedUnits": {
+            "type": "number",
+            "description": "Unidades sem setor (Sector vazio em Product ou referência fora de Product)"
+          },
+          "unassignedPct": {
+            "type": "number",
+            "description": "Unidades sem setor ÷ unidades totais, em %"
+          },
+          "sectors": {
+            "description": "Um item por setor, por ordem decrescente de unidades",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SectorShare"
+            }
+          }
+        },
+        "required": [
+          "lines",
+          "orders",
+          "totalUnits",
+          "topSector",
+          "unassignedUnits",
+          "unassignedPct",
+          "sectors"
+        ]
+      },
+      "SectorShareResponse": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "nullable": true,
+            "description": "Participação do setor principal, em %; null se não há unidades"
+          },
+          "unit": {
+            "type": "string",
+            "example": "% das unidades no setor PF"
+          },
+          "comparison": {
+            "$ref": "#/components/schemas/Comparison"
+          },
+          "context": {
+            "type": "string",
+            "description": "Linha de contexto"
+          },
+          "limitation": {
+            "type": "string",
+            "description": "Limitação: aviso de setor único quando só existe o setor PF"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/AppliedRule"
+          },
+          "sentence": {
+            "type": "string",
+            "description": "Frase de interpretação, gerada dos valores; neutra com menos de 30 pedidos"
+          },
+          "empty": {
+            "type": "boolean",
+            "description": "Verdadeiro quando o filtro não devolve linhas"
+          },
+          "details": {
+            "$ref": "#/components/schemas/SectorShareDetails"
+          }
+        },
+        "required": [
+          "value",
+          "unit",
+          "comparison",
+          "context",
+          "limitation",
+          "rule",
+          "sentence",
+          "empty",
+          "details"
+        ]
+      },
+      "MultiSectorOrdersDetails": {
+        "type": "object",
+        "properties": {
+          "orders": {
+            "type": "number",
+            "description": "Pedidos distintos no filtro"
+          },
+          "multiOrders": {
+            "type": "number",
+            "description": "Pedidos com mais de um Sector distinto"
+          }
+        },
+        "required": [
+          "orders",
+          "multiOrders"
+        ]
+      },
+      "MultiSectorOrdersResponse": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "nullable": true,
+            "description": "Pedidos com mais de um setor ÷ pedidos distintos, em %; null se não há pedidos"
+          },
+          "unit": {
+            "type": "string",
+            "example": "% de pedidos multissetor"
+          },
+          "comparison": {
+            "$ref": "#/components/schemas/Comparison"
+          },
+          "context": {
+            "type": "string",
+            "description": "Linha de contexto"
+          },
+          "limitation": {
+            "type": "string",
+            "description": "Limitação: aviso de setor único quando só existe o setor PF"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/AppliedRule"
+          },
+          "sentence": {
+            "type": "string",
+            "description": "Frase de interpretação, gerada dos valores; neutra com menos de 30 pedidos"
+          },
+          "empty": {
+            "type": "boolean",
+            "description": "Verdadeiro quando o filtro não devolve pedidos"
+          },
+          "details": {
+            "$ref": "#/components/schemas/MultiSectorOrdersDetails"
+          }
+        },
+        "required": [
+          "value",
+          "unit",
+          "comparison",
+          "context",
+          "limitation",
+          "rule",
+          "sentence",
+          "empty",
+          "details"
+        ]
+      },
+      "ReferenceDispersion": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string"
+          },
+          "locations": {
+            "type": "number",
+            "description": "Localizações do layout distintas nos picks da referência"
+          },
+          "aisles": {
+            "type": "number",
+            "description": "Corredores (letra da localização) distintos nos picks da referência"
+          },
+          "picks": {
+            "type": "number",
+            "description": "Picks da referência no layout"
+          }
+        },
+        "required": [
+          "reference",
+          "locations",
+          "aisles",
+          "picks"
+        ]
+      },
+      "ReferenceDispersionDetails": {
+        "type": "object",
+        "properties": {
+          "references": {
+            "description": "Uma linha por referência com picks no layout, por ordem decrescente de localizações",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReferenceDispersion"
+            }
+          },
+          "medianLocations": {
+            "type": "number",
+            "nullable": true,
+            "description": "Mediana, entre referências, das localizações distintas"
+          },
+          "medianAisles": {
+            "type": "number",
+            "nullable": true,
+            "description": "Mediana, entre referências, dos corredores distintos"
+          },
+          "layoutPicks": {
+            "type": "number",
+            "description": "Picks no layout considerados"
+          },
+          "outsideLayoutPicks": {
+            "type": "number",
+            "description": "Picks fora do layout (balde) que ficam de fora deste cálculo"
+          }
+        },
+        "required": [
+          "references",
+          "medianLocations",
+          "medianAisles",
+          "layoutPicks",
+          "outsideLayoutPicks"
+        ]
+      },
+      "ReferenceDispersionResponse": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "nullable": true,
+            "description": "Mediana, entre referências, das localizações distintas; null se não há picks no layout"
+          },
+          "unit": {
+            "type": "string",
+            "example": "localizações distintas por referência (mediana)"
+          },
+          "comparison": {
+            "$ref": "#/components/schemas/Comparison"
+          },
+          "context": {
+            "type": "string",
+            "description": "Linha de contexto"
+          },
+          "limitation": {
+            "type": "string",
+            "description": "Limitação: o balde fora do layout fica de fora"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/AppliedRule"
+          },
+          "sentence": {
+            "type": "string",
+            "description": "Frase de interpretação, gerada dos valores; neutra com menos de 30 referências"
+          },
+          "empty": {
+            "type": "boolean",
+            "description": "Verdadeiro quando o filtro não devolve picks no layout"
+          },
+          "details": {
+            "$ref": "#/components/schemas/ReferenceDispersionDetails"
+          }
+        },
+        "required": [
+          "value",
+          "unit",
+          "comparison",
+          "context",
+          "limitation",
+          "rule",
+          "sentence",
+          "empty",
+          "details"
+        ]
+      },
+      "NeverPickedDetails": {
+        "type": "object",
+        "properties": {
+          "levels": {
+            "example": [
+              1,
+              2
+            ],
+            "description": "Níveis (z) do layout usados no denominador",
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "locations": {
+            "type": "number",
+            "description": "Localizações do layout nesses níveis"
+          },
+          "neverPicked": {
+            "type": "number",
+            "description": "Dessas, as que não têm nenhum pick no filtro"
+          },
+          "layoutPicks": {
+            "type": "number",
+            "description": "Picks no layout considerados"
+          },
+          "outsideLayoutPicks": {
+            "type": "number",
+            "description": "Picks fora do layout (balde) que ficam de fora deste cálculo"
+          }
+        },
+        "required": [
+          "levels",
+          "locations",
+          "neverPicked",
+          "layoutPicks",
+          "outsideLayoutPicks"
+        ]
+      },
+      "NeverPickedResponse": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "nullable": true,
+            "description": "Localizações dos níveis 1–2 sem picks ÷ localizações dos níveis 1–2, em %; null se não há picks no layout"
+          },
+          "unit": {
+            "type": "string",
+            "example": "% de localizações dos níveis 1–2 nunca picadas"
+          },
+          "comparison": {
+            "$ref": "#/components/schemas/Comparison"
+          },
+          "context": {
+            "type": "string",
+            "description": "Linha de contexto"
+          },
+          "limitation": {
+            "type": "string",
+            "description": "Limitação: só os níveis 1–2 do layout; o balde fora do layout fica de fora"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/AppliedRule"
+          },
+          "sentence": {
+            "type": "string",
+            "description": "Frase de interpretação, gerada dos valores; neutra com menos de 30 localizações"
+          },
+          "empty": {
+            "type": "boolean",
+            "description": "Verdadeiro quando o filtro não devolve picks no layout"
+          },
+          "details": {
+            "$ref": "#/components/schemas/NeverPickedDetails"
+          }
+        },
+        "required": [
+          "value",
+          "unit",
+          "comparison",
+          "context",
+          "limitation",
+          "rule",
+          "sentence",
+          "empty",
+          "details"
+        ]
+      },
+      "LevelPicks": {
+        "type": "object",
+        "properties": {
+          "z": {
+            "type": "number",
+            "description": "Nível (z) da localização no layout, 1–4"
+          },
+          "picks": {
+            "type": "number",
+            "description": "Picks nesse nível (só localizações do layout)"
+          },
+          "locations": {
+            "type": "number",
+            "description": "Localizações do layout nesse nível"
+          },
+          "neverPicked": {
+            "type": "number",
+            "description": "Dessas, as que não têm nenhum pick no filtro"
+          }
+        },
+        "required": [
+          "z",
+          "picks",
+          "locations",
+          "neverPicked"
+        ]
+      },
+      "LevelPicksDetails": {
+        "type": "object",
+        "properties": {
+          "levels": {
+            "description": "Um registo por nível z do layout (1–4), por ordem crescente, mesmo com 0 picks",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LevelPicks"
+            }
+          },
+          "locations": {
+            "type": "number",
+            "description": "Localizações do layout em todos os níveis"
+          },
+          "neverPicked": {
+            "type": "number",
+            "description": "Dessas, as que não têm nenhum pick no filtro"
+          },
+          "layoutPicks": {
+            "type": "number",
+            "description": "Picks no layout considerados"
+          },
+          "outsideLayoutPicks": {
+            "type": "number",
+            "description": "Picks fora do layout (balde) que ficam de fora deste cálculo"
+          }
+        },
+        "required": [
+          "levels",
+          "locations",
+          "neverPicked",
+          "layoutPicks",
+          "outsideLayoutPicks"
+        ]
+      },
+      "LevelPicksResponse": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "nullable": true,
+            "description": "Localizações sem picks ÷ localizações de todos os níveis do layout, em %; null se não há picks no layout"
+          },
+          "unit": {
+            "type": "string",
+            "example": "% de localizações de todos os níveis (1–4) nunca picadas"
+          },
+          "comparison": {
+            "$ref": "#/components/schemas/Comparison"
+          },
+          "context": {
+            "type": "string",
+            "description": "Linha de contexto"
+          },
+          "limitation": {
+            "type": "string",
+            "description": "Limitação: usa todos os níveis, ao contrário do indicador da página principal (níveis 1–2); o balde fora do layout fica de fora"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/AppliedRule"
+          },
+          "sentence": {
+            "type": "string",
+            "description": "Frase de interpretação, gerada dos valores; neutra com menos de 30 localizações"
+          },
+          "empty": {
+            "type": "boolean",
+            "description": "Verdadeiro quando o filtro não devolve picks no layout"
+          },
+          "details": {
+            "$ref": "#/components/schemas/LevelPicksDetails"
+          }
+        },
+        "required": [
+          "value",
+          "unit",
+          "comparison",
+          "context",
+          "limitation",
+          "rule",
+          "sentence",
+          "empty",
+          "details"
+        ]
+      },
+      "LocationPareto": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Localização do layout (ex.: A-01-01)"
+          },
+          "picks": {
+            "type": "number",
+            "description": "Picks nessa localização"
+          },
+          "cumPct": {
+            "type": "number",
+            "description": "Percentagem acumulada dos picks do layout até esta localização, inclusive"
+          }
+        },
+        "required": [
+          "location",
+          "picks",
+          "cumPct"
+        ]
+      },
+      "LocationParetoDetails": {
+        "type": "object",
+        "properties": {
+          "locations": {
+            "description": "Localizações do layout com picks, por picks decrescentes (empates por nome), com % acumulada; o balde fora do layout fica de fora",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocationPareto"
+            }
+          },
+          "pickedLocations": {
+            "type": "number",
+            "description": "Localizações do layout com pelo menos um pick no filtro"
+          },
+          "locationsFor80": {
+            "type": "number",
+            "description": "N.º de localizações, das mais picadas, necessárias para chegar a 80 % dos picks do layout"
+          },
+          "layoutPicks": {
+            "type": "number",
+            "description": "Picks no layout considerados (base da % acumulada)"
+          },
+          "outsideLayoutPicks": {
+            "type": "number",
+            "description": "Picks fora do layout (balde) que ficam de fora deste cálculo"
+          }
+        },
+        "required": [
+          "locations",
+          "pickedLocations",
+          "locationsFor80",
+          "layoutPicks",
+          "outsideLayoutPicks"
+        ]
+      },
+      "LocationParetoResponse": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "nullable": true,
+            "description": "% das localizações picadas necessárias para 80 % dos picks do layout; null se não há picks no layout"
+          },
+          "unit": {
+            "type": "string",
+            "example": "% das localizações picadas que concentram 80 % dos picks"
+          },
+          "comparison": {
+            "$ref": "#/components/schemas/Comparison"
+          },
+          "context": {
+            "type": "string",
+            "description": "Linha de contexto"
+          },
+          "limitation": {
+            "type": "string",
+            "description": "Limitação: o balde fora do layout fica excluído; localizações nunca picadas não aparecem"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/AppliedRule"
+          },
+          "sentence": {
+            "type": "string",
+            "description": "Frase de interpretação, gerada dos valores; neutra com menos de 30 localizações"
+          },
+          "empty": {
+            "type": "boolean",
+            "description": "Verdadeiro quando o filtro não devolve picks no layout"
+          },
+          "details": {
+            "$ref": "#/components/schemas/LocationParetoDetails"
+          }
+        },
+        "required": [
+          "value",
+          "unit",
+          "comparison",
+          "context",
+          "limitation",
+          "rule",
+          "sentence",
+          "empty",
+          "details"
+        ]
+      },
+      "AislePicks": {
+        "type": "object",
+        "properties": {
+          "aisle": {
+            "type": "string",
+            "description": "Corredor = letra da localização (A–R)"
+          },
+          "picks": {
+            "type": "number",
+            "description": "Picks nesse corredor (só localizações do layout)"
+          },
+          "sharePct": {
+            "type": "number",
+            "description": "Percentagem sobre todos os picks do filtro, incluindo o balde fora do layout"
+          }
+        },
+        "required": [
+          "aisle",
+          "picks",
+          "sharePct"
+        ]
+      },
+      "AislePicksDetails": {
+        "type": "object",
+        "properties": {
+          "aisles": {
+            "description": "Corredores com picks no layout, por ordem decrescente de picks",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AislePicks"
+            }
+          },
+          "layoutPicks": {
+            "type": "number",
+            "description": "Picks no layout"
+          },
+          "outsideLayoutPicks": {
+            "type": "number",
+            "description": "Picks fora do layout (balde), sempre devolvidos"
+          },
+          "outsidePct": {
+            "type": "number",
+            "description": "Percentagem do balde fora do layout sobre todos os picks"
+          }
+        },
+        "required": [
+          "aisles",
+          "layoutPicks",
+          "outsideLayoutPicks",
+          "outsidePct"
+        ]
+      },
+      "AislePicksResponse": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "nullable": true,
+            "description": "% de picks fora do layout; null se não há picks"
+          },
+          "unit": {
+            "type": "string",
+            "example": "% de picks fora do layout"
+          },
+          "comparison": {
+            "$ref": "#/components/schemas/Comparison"
+          },
+          "context": {
+            "type": "string"
+          },
+          "limitation": {
+            "type": "string"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/AppliedRule"
+          },
+          "sentence": {
+            "type": "string",
+            "description": "Frase de interpretação, gerada dos valores"
+          },
+          "empty": {
+            "type": "boolean",
+            "description": "Verdadeiro quando o filtro não devolve picks"
+          },
+          "details": {
+            "$ref": "#/components/schemas/AislePicksDetails"
+          }
+        },
+        "required": [
+          "value",
+          "unit",
+          "comparison",
+          "context",
+          "limitation",
+          "rule",
+          "sentence",
+          "empty",
+          "details"
+        ]
+      },
+      "DetailReference": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string"
+          },
+          "picks": {
+            "type": "number",
+            "description": "Picks da referência na seleção (layout)"
+          },
+          "locations": {
+            "type": "number",
+            "description": "Localizações distintas nesses picks"
+          }
+        },
+        "required": [
+          "reference",
+          "picks",
+          "locations"
+        ]
+      },
+      "DetailWave": {
+        "type": "object",
+        "properties": {
+          "wave": {
+            "type": "string"
+          },
+          "picks": {
+            "type": "number",
+            "description": "Picks da onda na seleção (layout)"
+          }
+        },
+        "required": [
+          "wave",
+          "picks"
+        ]
+      },
+      "LocationDetailDetails": {
+        "type": "object",
+        "properties": {
+          "aisle": {
+            "type": "string",
+            "nullable": true,
+            "description": "Corredor selecionado, se houver"
+          },
+          "references": {
+            "description": "Referências ligadas à seleção (até 20), por picks decrescentes",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DetailReference"
+            }
+          },
+          "referenceCount": {
+            "type": "number",
+            "description": "Total de referências ligadas à seleção"
+          },
+          "waves": {
+            "description": "Ondas ligadas à seleção (até 20), por picks decrescentes; sem pedidos",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DetailWave"
+            }
+          },
+          "waveCount": {
+            "type": "number",
+            "description": "Total de ondas ligadas à seleção"
+          }
+        },
+        "required": [
+          "aisle",
+          "references",
+          "referenceCount",
+          "waves",
+          "waveCount"
+        ]
+      },
+      "LocationDetailResponse": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "nullable": true,
+            "description": "Picks (layout) da seleção; null se não há"
+          },
+          "unit": {
+            "type": "string",
+            "example": "picks no layout na seleção"
+          },
+          "comparison": {
+            "$ref": "#/components/schemas/Comparison"
+          },
+          "context": {
+            "type": "string"
+          },
+          "limitation": {
+            "type": "string"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/AppliedRule"
+          },
+          "sentence": {
+            "type": "string"
+          },
+          "empty": {
+            "type": "boolean",
+            "description": "Verdadeiro quando a seleção não tem picks no layout"
+          },
+          "details": {
+            "$ref": "#/components/schemas/LocationDetailDetails"
+          }
+        },
+        "required": [
+          "value",
+          "unit",
+          "comparison",
+          "context",
+          "limitation",
+          "rule",
+          "sentence",
+          "empty",
+          "details"
+        ]
+      },
+      "MultiAisleWavesDetails": {
+        "type": "object",
+        "properties": {
+          "waves": {
+            "type": "number",
+            "description": "Ondas com pelo menos um pick no layout"
+          },
+          "multiAisleWaves": {
+            "type": "number",
+            "description": "Dessas, as ondas com mais de um corredor"
+          },
+          "outsideLayoutPicks": {
+            "type": "number",
+            "description": "Picks fora do layout (balde) nessas ondas, que ficam de fora deste cálculo"
+          },
+          "distribution": {
+            "description": "Ondas por n.º de corredores (1, 2, 3, 4 ou mais), só com picks do layout; o balde fora do layout fica de fora",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DistributionBucket"
+            }
+          }
+        },
+        "required": [
+          "waves",
+          "multiAisleWaves",
+          "outsideLayoutPicks",
+          "distribution"
+        ]
+      },
+      "MultiAisleWavesResponse": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "nullable": true,
+            "description": "Ondas com mais de um corredor ÷ ondas com picks no layout, em %; null se não há ondas"
+          },
+          "unit": {
+            "type": "string",
+            "example": "% de ondas com mais de um corredor"
+          },
+          "comparison": {
+            "$ref": "#/components/schemas/Comparison"
+          },
+          "context": {
+            "type": "string",
+            "description": "Linha de contexto"
+          },
+          "limitation": {
+            "type": "string",
+            "description": "Limitação: por onda, nunca por pedido; o balde fora do layout fica de fora"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/AppliedRule"
+          },
+          "sentence": {
+            "type": "string",
+            "description": "Frase de interpretação, gerada dos valores; neutra com menos de 30 ondas"
+          },
+          "empty": {
+            "type": "boolean",
+            "description": "Verdadeiro quando o filtro não devolve ondas com picks no layout"
+          },
+          "details": {
+            "$ref": "#/components/schemas/MultiAisleWavesDetails"
+          }
+        },
+        "required": [
+          "value",
+          "unit",
+          "comparison",
+          "context",
+          "limitation",
+          "rule",
+          "sentence",
+          "empty",
+          "details"
+        ]
+      },
+      "TrendPoint": {
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "type": "string",
+            "example": "2023-02-01",
+            "description": "Primeiro dia do ponto (mês, segunda-feira da semana ou dia)"
+          },
+          "label": {
+            "type": "string",
+            "example": "02/2023"
+          },
+          "window": {
+            "description": "Janela natural do ponto; é a janela do drill-down para o nível seguinte",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PeriodWindow"
+              }
+            ]
+          },
+          "partial": {
+            "type": "boolean",
+            "description": "Verdadeiro se os dados ou os filtros só cobrem parte da janela (janeiro e outubro)"
+          },
+          "activeDays": {
+            "type": "number",
+            "description": "Dias com atividade: dias distintos com pedidos no ponto"
+          },
+          "orders": {
+            "type": "number",
+            "description": "Pedidos distintos no ponto (total bruto, só para contexto)"
+          },
+          "units": {
+            "type": "number",
+            "description": "Unidades encomendadas no ponto (total bruto, só para contexto)"
+          },
+          "ordersPerActiveDay": {
+            "type": "number",
+            "nullable": true,
+            "description": "Total de pedidos ÷ dias com atividade (AC42)"
+          },
+          "unitsPerActiveDay": {
+            "type": "number",
+            "nullable": true,
+            "description": "Total de unidades ÷ dias com atividade (AC42)"
+          },
+          "unitsPerOrder": {
+            "type": "number",
+            "nullable": true,
+            "description": "Unidades por pedido: rácio, sem normalização (AC42)"
+          },
+          "ordersPerWave": {
+            "type": "number",
+            "nullable": true,
+            "description": "Pedidos por onda: rácio, sem normalização (AC42)"
+          }
+        },
+        "required": [
+          "bucket",
+          "label",
+          "window",
+          "partial",
+          "activeDays",
+          "orders",
+          "units",
+          "ordersPerActiveDay",
+          "unitsPerActiveDay",
+          "unitsPerOrder",
+          "ordersPerWave"
+        ]
+      },
+      "TrendComparisons": {
+        "type": "object",
+        "properties": {
+          "ordersPerActiveDay": {
+            "description": "Pedidos por dia com atividade (total normalizado)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Comparison"
+              }
+            ]
+          },
+          "unitsPerActiveDay": {
+            "description": "Unidades por dia com atividade (total normalizado)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Comparison"
+              }
+            ]
+          },
+          "unitsPerOrder": {
+            "description": "Unidades por pedido (rácio)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Comparison"
+              }
+            ]
+          },
+          "ordersPerWave": {
+            "description": "Pedidos por onda (rácio)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Comparison"
+              }
+            ]
+          }
+        },
+        "required": [
+          "ordersPerActiveDay",
+          "unitsPerActiveDay",
+          "unitsPerOrder",
+          "ordersPerWave"
+        ]
+      },
+      "TrendDetails": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "month",
+              "week",
+              "day"
+            ]
+          },
+          "points": {
+            "description": "Pontos por ordem cronológica",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrendPoint"
+            }
+          },
+          "comparisons": {
+            "$ref": "#/components/schemas/TrendComparisons"
+          },
+          "orders": {
+            "type": "number",
+            "description": "Pedidos distintos em todo o período do filtro"
+          },
+          "waves": {
+            "type": "number",
+            "description": "Ondas em todo o período do filtro"
+          },
+          "activeDays": {
+            "type": "number",
+            "description": "Dias com atividade em todo o período do filtro"
+          }
+        },
+        "required": [
+          "level",
+          "points",
+          "comparisons",
+          "orders",
+          "waves",
+          "activeDays"
+        ]
+      },
+      "TrendResponse": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "nullable": true,
+            "description": "Pedidos por dia com atividade no período do filtro; null se não há pedidos"
+          },
+          "unit": {
+            "type": "string",
+            "example": "pedidos por dia com atividade"
+          },
+          "comparison": {
+            "$ref": "#/components/schemas/Comparison"
+          },
+          "context": {
+            "type": "string",
+            "description": "Linha de contexto"
+          },
+          "limitation": {
+            "type": "string",
+            "description": "Limitação: totais por dia com atividade, rácios sem normalização, meses parciais"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/AppliedRule"
+          },
+          "sentence": {
+            "type": "string",
+            "description": "Frase de interpretação, gerada dos valores; neutra com menos de 30 pedidos ou ondas"
+          },
+          "empty": {
+            "type": "boolean",
+            "description": "Verdadeiro quando o filtro não devolve pedidos"
+          },
+          "details": {
+            "$ref": "#/components/schemas/TrendDetails"
+          }
+        },
+        "required": [
+          "value",
+          "unit",
+          "comparison",
+          "context",
+          "limitation",
+          "rule",
+          "sentence",
+          "empty",
+          "details"
+        ]
+      },
+      "ReconciliationDetails": {
+        "type": "object",
+        "properties": {
+          "orderedUnits": {
+            "type": "number",
+            "description": "Unidades encomendadas no filtro"
+          },
+          "orderedUnitsInPickingWaves": {
+            "type": "number",
+            "description": "Unidades encomendadas em ondas que existem no picking"
+          },
+          "unitsWithoutPicking": {
+            "type": "number",
+            "description": "Unidades encomendadas sem picking nas ondas existentes: por onda, referência e tamanho, encomendado menos picado, só quando positivo"
+          },
+          "keysWithoutPicking": {
+            "type": "number",
+            "description": "Chaves onda/referência/tamanho com unidades sem picking"
+          },
+          "unitsInWavesWithoutPicking": {
+            "type": "number",
+            "description": "Unidades encomendadas em ondas que não existem no picking"
+          },
+          "wavesWithoutPicking": {
+            "type": "number",
+            "description": "Ondas encomendadas que não existem no picking"
+          }
+        },
+        "required": [
+          "orderedUnits",
+          "orderedUnitsInPickingWaves",
+          "unitsWithoutPicking",
+          "keysWithoutPicking",
+          "unitsInWavesWithoutPicking",
+          "wavesWithoutPicking"
+        ]
+      },
+      "ReconciliationResponse": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "nullable": true,
+            "description": "(Unidades sem picking + unidades em ondas sem picking) ÷ unidades encomendadas, em %; null se não há encomendas"
+          },
+          "unit": {
+            "type": "string",
+            "example": "% das unidades encomendadas sem picking"
+          },
+          "comparison": {
+            "$ref": "#/components/schemas/Comparison"
+          },
+          "context": {
+            "type": "string"
+          },
+          "limitation": {
+            "type": "string"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/AppliedRule"
+          },
+          "sentence": {
+            "type": "string",
+            "description": "Frase de interpretação, gerada dos valores"
+          },
+          "empty": {
+            "type": "boolean",
+            "description": "Verdadeiro quando o filtro não devolve encomendas"
+          },
+          "details": {
+            "$ref": "#/components/schemas/ReconciliationDetails"
+          }
+        },
+        "required": [
+          "value",
+          "unit",
+          "comparison",
+          "context",
+          "limitation",
+          "rule",
+          "sentence",
+          "empty",
+          "details"
+        ]
+      }
+    }
+  }
+}

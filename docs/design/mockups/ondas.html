@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ondas · Armazém de calçado (mockup)</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><style>
+:root{
+  --bg:#0D0F12; --surface:#15181D; --surface-2:#1C2026; --surface-3:#242A31;
+  --line:#262B33; --line-strong:#363C46;
+  --text:#ECEEF2; --text-2:#AEB5BF; --text-3:#8A929E;
+  --accent:#FF8A3D; --accent-strong:#FFA466; --accent-ink:#1A0E05;
+  --accent-soft:rgba(255,138,61,.14); --accent-line:rgba(255,138,61,.5);
+  --abc-a:#C9D1FF; --abc-b:#8E9BF0; --abc-c:#6573CF;
+  --bar:#5F6773; --bar-hover:#7C8592;
+  --shadow:0 14px 32px -18px rgba(0,0,0,.75);
+  --r:10px; --r-sm:7px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --font:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[data-theme="light"]{
+  --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#F0F2F5; --surface-3:#E6E9EE;
+  --line:#E3E6EB; --line-strong:#CDD2D9;
+  --text:#14171C; --text-2:#4A525E; --text-3:#636B77;
+  --accent:#C2410C; --accent-strong:#9A3412; --accent-ink:#FFFFFF;
+  --accent-soft:rgba(194,65,12,.10); --accent-line:rgba(194,65,12,.45);
+  --abc-a:#26318A; --abc-b:#4D5BC2; --abc-c:#7884D6;
+  --bar:#7A828E; --bar-hover:#5C6470;
+  --shadow:0 14px 32px -20px rgba(20,23,28,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.45;
+  font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased;accent-color:var(--accent);caret-color:var(--accent)}
+::selection{background:var(--accent-soft);color:var(--text)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.num{font-variant-numeric:tabular-nums}
+
+/* shell */
+.app{display:flex;flex-wrap:wrap;min-height:1080px;width:100%}
+.side{flex:0 0 232px;background:var(--surface);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 8px}
+.brand-mark{width:26px;height:26px;border-radius:7px;background:var(--accent);display:grid;place-items:center}
+.brand-mark svg{width:16px;height:16px;stroke:var(--accent-ink)}
+.brand b{font-size:14px;font-weight:600;letter-spacing:-.01em;display:block}
+.brand span{font-size:12px;color:var(--text-3)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r-sm);color:var(--text-2);font-size:14px;
+  transition:background .18s var(--ease),color .18s var(--ease)}
+.nav a:hover{background:var(--surface-2);color:var(--text)}
+.nav a:active{background:var(--surface-3)}
+.nav a.on{background:var(--surface-2);color:var(--text);font-weight:500}
+.nav a.on svg{stroke:var(--accent)}
+.nav svg{width:18px;height:18px;flex:none}
+.nav .pnr{margin-left:auto;font-size:11px;color:var(--text-3)}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:14px 8px 0;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--text-3)}
+.side-foot .ok{display:flex;gap:8px;align-items:flex-start;color:var(--text-2)}
+.side-foot .ok svg{width:16px;height:16px;stroke:var(--accent);flex:none;margin-top:1px}
+.theme{display:flex;gap:4px;margin-top:4px}
+.theme button{flex:1;border:1px solid var(--line);background:transparent;border-radius:6px;padding:5px 0;font-size:12px;color:var(--text-3);cursor:pointer}
+.theme button.on{background:var(--surface-2);color:var(--text);border-color:var(--line-strong)}
+
+svg.i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+.main{flex:999 1 560px;min-width:0;padding:18px 28px 22px;display:flex;flex-direction:column;gap:14px}
+
+/* filtros */
+.filters{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12px;color:var(--text-3)}
+.input{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);
+  color:var(--text);font-size:14px;transition:border-color .18s var(--ease),background .18s var(--ease)}
+.input:hover{border-color:var(--line-strong)}
+.input svg{width:16px;height:16px;stroke:var(--text-3)}
+.input .ph{color:var(--text-3)}
+.seg{display:flex;height:36px;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;background:var(--surface-2)}
+.seg button{border:0;background:transparent;padding:0 13px;display:flex;align-items:center;gap:7px;cursor:pointer;color:var(--text-2);
+  border-right:1px solid var(--line);transition:background .18s var(--ease),color .18s var(--ease)}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--surface-3);color:var(--text)}
+.seg button.on{background:var(--accent-soft);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent-line)}
+.sw{width:9px;height:9px;border-radius:3px;display:inline-block}
+.sw-a{background:var(--abc-a)}.sw-b{background:var(--abc-b)}.sw-c{background:var(--abc-c)}
+.btn{height:36px;padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--line-strong);background:transparent;color:var(--text);
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;transition:background .18s var(--ease),transform .12s var(--ease),border-color .18s var(--ease)}
+.btn:hover{background:var(--surface-2)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:16px;height:16px}
+.btn-p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn-p:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
+.btn-g{border-color:transparent;color:var(--text-2)}
+.btn-g:hover{color:var(--text)}
+.filters .spacer{flex:1}
+.scope{font-size:12px;color:var(--text-3);display:flex;align-items:center;gap:6px}
+.scope svg{width:14px;height:14px}
+
+/* cabeçalho de página */
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.head h1{margin:0 0 4px;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.head p{margin:0;color:var(--text-2);font-size:14.5px;max-width:110ch}
+.head p b{color:var(--text);font-weight:600}
+.pn{display:inline-flex;align-items:center;height:20px;padding:0 7px;border:1px solid var(--line-strong);border-radius:999px;font-size:11px;
+  color:var(--text-3);font-weight:500;letter-spacing:.02em;white-space:nowrap;vertical-align:middle}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2)}
+.crumb a{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);transition:background .18s var(--ease)}
+.crumb a:hover{background:var(--surface-2);color:var(--text)}
+.crumb svg{width:14px;height:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 6px 0 12px;border-radius:999px;background:var(--accent-soft);
+  box-shadow:inset 0 0 0 1px var(--accent-line);color:var(--text);font-size:13px}
+.chip button{width:22px;height:22px;border-radius:999px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--text-2)}
+.chip button:hover{background:var(--surface-3);color:var(--text)}
+.chip svg{width:14px;height:14px}
+
+/* faixas de hipótese (lente: passar o rato numa faixa atenua as outras) */
+.lanes{display:grid;grid-template-columns:2fr 1.3fr 2fr;gap:16px;flex:1;min-height:0}
+.lane{display:flex;flex-direction:column;gap:10px;min-width:0;transition:opacity .22s var(--ease),filter .22s var(--ease)}
+.lanes:has(.lane:hover) .lane:not(:hover){opacity:.42;filter:saturate(.5)}
+.lane-h{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:600;color:var(--text-2);letter-spacing:.01em}
+.lane-h .bar{flex:1;height:1px;background:var(--line)}
+.lane-h .hint{font-weight:400;color:var(--text-3);font-size:12px}
+.kpis{display:grid;gap:10px}
+.k2{grid-template-columns:1fr 1fr}
+
+/* KPI */
+.kpi{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;padding:14px 16px 13px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r);cursor:pointer;transition:background .18s var(--ease),border-color .18s var(--ease),transform .22s var(--ease),box-shadow .22s var(--ease)}
+.kpi:hover{background:var(--surface-2);border-color:var(--line-strong);transform:translateY(-2px);box-shadow:var(--shadow)}
+.kpi:active{transform:translateY(0) scale(.995);background:var(--surface-3)}
+.kpi .q{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--text-2);line-height:1.3}
+.kpi .v{font-size:36px;line-height:1.05;font-weight:600;letter-spacing:-.03em;color:var(--text)}
+.kpi .v small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--text-2);margin-left:6px}
+.kpi .cmp{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-2)}
+.kpi .cmp svg{width:14px;height:14px}
+.kpi .cmp .d{color:var(--text);font-weight:600}
+.kpi .ctx{font-size:12px;color:var(--text-3);line-height:1.35}
+.kpi.hl{border-color:var(--accent-line)}
+.kpi .more{position:absolute;right:12px;bottom:11px;opacity:0;transform:translateX(-4px);transition:opacity .18s var(--ease),transform .18s var(--ease);color:var(--accent)}
+.kpi .more svg{width:16px;height:16px}
+.kpi:hover .more{opacity:1;transform:none}
+
+/* painéis */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.panel.grow{flex:1}
+.ph2{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ph2 h3{margin:0;font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-.005em;text-wrap:balance}
+.ph2 .rule{display:block;font-size:12px;color:var(--text-3);font-weight:400;margin-top:2px}
+.sent{margin:0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--text-2);line-height:1.45}
+.sent b{color:var(--text);font-weight:600}
+.lim{display:flex;gap:7px;align-items:flex-start;font-size:12px;color:var(--text-3);line-height:1.35;margin:0}
+.lim svg{width:14px;height:14px;flex:none;margin-top:1px}
+
+/* barras horizontais (HTML) */
+.hb{display:flex;flex-direction:column;flex:1;justify-content:space-evenly}
+.hb-row{display:grid;grid-template-columns:104px 1fr 128px;align-items:center;gap:10px;padding:4px 6px;margin:0 -6px;border-radius:6px;cursor:default;transition:background .15s var(--ease)}
+.hb-row:hover{background:var(--surface-2)}
+.hb-l{font-size:13px;color:var(--text-2)}
+.hb-t{height:18px;background:transparent;border-radius:0 4px 4px 0;position:relative}
+.hb-f{height:100%;background:var(--bar);border-radius:0 4px 4px 0;transition:background .15s var(--ease)}
+.hb-row:hover .hb-f{background:var(--bar-hover)}
+.hb-row.hl .hb-f{background:var(--accent)}
+.hb-v{font-size:13px;color:var(--text);text-align:right}
+.hb-v span{color:var(--text-3)}
+
+/* tabela de referências com barra e drill-through */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font-weight:500;color:var(--text-3);text-align:left;font-size:12px;padding:0 8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th.r,.tbl td.r{text-align:right}
+.tbl th button{border:0;background:none;padding:0;color:inherit;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+.tbl th button:hover{color:var(--text)}
+.tbl th svg{width:12px;height:12px}
+.tbl td{padding:0;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td > a,.tbl td > span{display:flex;align-items:center;gap:8px;padding:7px 8px;min-height:34px}
+.tbl tbody tr{transition:background .15s var(--ease)}
+.tbl tbody tr:hover{background:var(--surface-2)}
+.tbl tbody tr.sel{background:var(--accent-soft)}
+.tbl tbody tr.sel td:first-child a{color:var(--text);font-weight:600}
+.ref{font-weight:500;color:var(--text)}
+.tag{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;font-size:11px;font-weight:700;color:#0D0F12}
+.tag-a{background:var(--abc-a)}.tag-b{background:var(--abc-b)}.tag-c{background:var(--abc-c);color:#fff}
+[data-theme="light"] .tag-a,[data-theme="light"] .tag-b{color:#fff}[data-theme="light"] .tag-c{color:#0D0F12}
+.mini{flex:1;height:8px;border-radius:0 3px 3px 0;background:transparent;min-width:60px}
+.mini i{display:block;height:100%;background:var(--bar);border-radius:0 3px 3px 0;transition:background .15s var(--ease)}
+.tbl tbody tr:hover .mini i{background:var(--bar-hover)}
+.tbl tbody tr.sel .mini i{background:var(--accent)}
+.go{opacity:0;transform:translateX(-4px);transition:opacity .15s var(--ease),transform .15s var(--ease);color:var(--accent);display:inline-flex}
+.go svg{width:16px;height:16px}
+.tbl tbody tr:hover .go{opacity:1;transform:none}
+
+/* gráficos SVG */
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{fill:var(--text-3);font-size:12px;font-family:var(--font)}
+.chart .lab{fill:var(--text-2);font-size:12.5px}
+.chart .val{fill:var(--text);font-size:12.5px;font-weight:600}
+.chart .ta-m{text-anchor:middle}.chart .ta-e{text-anchor:end}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .base{stroke:var(--line-strong);stroke-width:1}
+.chart .ref80{stroke:var(--text-3);stroke-width:1;stroke-dasharray:4 4}
+.chart g.b{cursor:pointer}
+.chart g.b path{fill:var(--bar);transition:fill .15s var(--ease)}
+.chart g.b:hover path{fill:var(--bar-hover)}
+.chart g.b.hl path{fill:var(--accent)}
+.chart g.b.hl:hover path{fill:var(--accent-strong)}
+.chart g.b.sel path{fill:var(--accent)}
+.chart g.b .hit{fill:transparent}
+.chart g.b:hover .hit{fill:var(--surface-2)}
+.chart .hatch-line{stroke:var(--bar);stroke-width:2}
+.chart g.b.part path.fillp{fill:url(#hatch)}
+.chart g.b.part path{fill:var(--surface-3)}
+.chart .curve{fill:none;stroke-width:2.5;stroke-linejoin:round}
+.chart .cA{stroke:var(--abc-a)}.chart .cB{stroke:var(--abc-b)}.chart .cC{stroke:var(--abc-c)}
+.chart .aA{fill:var(--abc-a);opacity:.13}.chart .aB{fill:var(--abc-b);opacity:.13}.chart .aC{fill:var(--abc-c);opacity:.13}
+.chart .dot{fill:var(--accent);stroke:var(--surface);stroke-width:3}
+.chart .vline{stroke:var(--accent-line);stroke-width:1;stroke-dasharray:3 3}
+.chart .spark{fill:none;stroke:var(--text-2);stroke-width:2;stroke-linejoin:round}
+.chart .spk-dot{fill:var(--text-2)}
+.chart .spk-hl{fill:var(--accent);stroke:var(--surface);stroke-width:2.5}
+.chart .brk{stroke:var(--accent-line);stroke-width:1.5;fill:none}
+.chart .brk-t{fill:var(--accent);font-weight:600;font-size:12.5px}
+
+/* tooltip */
+.tipwrap{position:relative}
+.tip{position:absolute;z-index:5;min-width:208px;padding:10px 12px;background:var(--surface-3);border:1px solid var(--line-strong);border-radius:8px;box-shadow:var(--shadow);font-size:12.5px;pointer-events:none}
+.tip .tt{font-weight:600;color:var(--text);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.tip dl{margin:0;display:grid;grid-template-columns:auto auto;gap:3px 14px}
+.tip dt{color:var(--text-3)}
+.tip dd{margin:0;text-align:right;color:var(--text)}
+.tip .warn{margin-top:7px;padding-top:7px;border-top:1px solid var(--line-strong);color:var(--accent);font-size:12px}
+
+/* legendas */
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--text-2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend b{color:var(--text);font-weight:600}
+.hatchsw{width:12px;height:12px;border-radius:3px;background:repeating-linear-gradient(135deg,var(--bar) 0 2px,var(--surface-3) 2px 5px)}
+
+/* faixa de contexto */
+.strip{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.strip .panel{flex-direction:row;align-items:center;gap:16px;padding:11px 16px}
+.strip .t{font-size:13px;color:var(--text-2);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.strip .bign{font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--text)}
+.strip .sep{width:1px;align-self:stretch;background:var(--line)}
+.strip .lim{flex:1}
+
+/* grelhas de página */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-4k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.grid-3k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cols{display:grid;gap:14px;flex:1;min-height:0}
+
+/* comparação e qualidade */
+.cmpt{width:100%;border-collapse:collapse;font-size:13px}
+.cmpt th{font-weight:500;color:var(--text-3);font-size:12px;text-align:right;padding:0 0 6px;border-bottom:1px solid var(--line)}
+.cmpt th:first-child{text-align:left}
+.cmpt td{padding:8px 0;border-bottom:1px solid var(--line);text-align:right;color:var(--text)}
+.cmpt td:first-child{text-align:left;color:var(--text-2)}
+.cmpt tr:last-child td{border-bottom:0}
+.delta{display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.delta svg{width:13px;height:13px}
+.recon{display:flex;flex-direction:column;gap:8px}
+.recon .row{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;font-size:13px;color:var(--text-2)}
+.recon .row b{color:var(--text);text-align:right;font-weight:600}
+.recon .tr{height:12px;border-radius:0 4px 4px 0;background:var(--bar)}
+.recon .tr.alt{background:var(--text-3)}
+.limits{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--text-2)}
+.limits li{display:flex;gap:8px;align-items:flex-start}
+.limits svg{width:15px;height:15px;flex:none;margin-top:2px;stroke:var(--text-3)}
+.limits b{color:var(--text);font-weight:600}
+
+/* painel de detalhe (Localizações) */
+.detail{border-color:var(--accent-line)}
+.detail .dh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.detail .dh h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact{background:var(--surface-2);border-radius:8px;padding:10px 12px}
+.fact span{display:block;font-size:12px;color:var(--text-3)}
+.fact b{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.fact small{font-size:12px;color:var(--text-2);margin-left:4px}
+.loclist{display:flex;flex-direction:column}
+.loclist a{display:grid;grid-template-columns:90px 1fr 44px 18px;gap:10px;align-items:center;padding:7px 8px;margin:0 -8px;border-radius:6px;font-size:13px;transition:background .15s var(--ease)}
+.loclist a:hover{background:var(--surface-2)}
+.loclist a .mini{min-width:0}
+.loclist a:hover .go{opacity:1;transform:none}
+.sub{font-size:12px;color:var(--text-3);margin:0}
+
+/* sistema */
+.sys-sw{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.sws{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.sws i{display:block;height:54px}
+.sws div{padding:8px 10px;font-size:12px;color:var(--text-2)}
+.sws code{display:block;color:var(--text);font-size:12px}
+.state-row{display:flex;gap:12px;align-items:stretch}
+.state-row > div{flex:1;display:flex;flex-direction:column;gap:6px}
+.state-row .cap{font-size:12px;color:var(--text-3)}
+.force-hover{background:var(--surface-2)!important;border-color:var(--line-strong)!important;transform:translateY(-2px);box-shadow:var(--shadow)}
+.force-active{background:var(--surface-3)!important;transform:scale(.995)}
+.force-focus{outline:2px solid var(--accent);outline-offset:2px}
+</style></head><body><div class="app"><aside class="side" aria-label="Navegação">
+<div class="brand"><div class="brand-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg></div><div><b>Armazém de calçado</b><span>Operações · picking</span></div></div>
+<nav class="nav" aria-label="Páginas"><a href="principal.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg><span>Principal</span><span class="pnr">PN1–3</span></a><a href="ondas.html" class="on" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path></svg><span>Ondas</span><span class="pnr">PN1</span></a><a href="localizacoes.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"></path><path d="M6 18h12"></path><path d="M6 14h12"></path><rect x="6" y="10" width="12" height="12"></rect></svg><span>Localizações</span><span class="pnr">PN2</span></a><a href="tendencia.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg><span>Tendência e qualidade</span><span class="pnr">PN4</span></a></nav>
+<div class="side-foot">
+<div class="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><span>Verificado em pandas: 0 diferenças em 11 931 campos</span></div>
+<div>Dados de 05/01 a 19/10/2023<br>Data de criação do pedido</div>
+<div>122 370 linhas · 0 rejeitadas</div>
+<div class="theme" role="group" aria-label="Tema"><button type="button" class="on">Escuro</button><button type="button">Claro</button></div>
+</div></aside><main class="main"><form class="filters" aria-label="Filtros">
+<div class="field"><label for="f-per">Período · data de criação do pedido</label><div class="input" id="f-per"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path></svg><span>05/01/2023 – 19/10/2023</span></div></div>
+<div class="field"><label for="f-prod">Produto</label><div class="input" id="f-prod" style="width:230px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span class="ph">Todas as referências</span></div></div>
+<div class="field"><label>Classe ABC</label><div class="seg" role="group" aria-label="Classe ABC"><button type="button" class="on" aria-pressed="true">Todas</button><button type="button"><i class="sw sw-a"></i>A</button><button type="button"><i class="sw sw-b"></i>B</button><button type="button"><i class="sw sw-c"></i>C</button></div></div>
+<button type="button" class="btn btn-p">Aplicar filtros</button>
+<button type="button" class="btn btn-g">Limpar</button>
+<div class="spacer"></div>
+<button type="button" class="btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>A que gráficos se aplica cada filtro?</button>
+</form>
+<header class="head"><div><h1>As ondas estão bem constituídas? <span class="pn">PN1</span></h1>
+<p><b>38 % das ondas têm um único pedido</b> e 1 em cada 8 pedidos (12,3 %) é partido por várias ondas. 88 % das ondas atravessam mais de um corredor.</p></div>
+<div class="scope"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span>Com filtro de produto: ondas que contêm o produto, com todos os seus pedidos</span></div></header>
+<div class="grid-4k">
+<button type="button" class="kpi"><div class="q"><span>Quantos pedidos tem cada onda?</span><span class="pn">PN1</span></div>
+<div class="v num">4,07<small>pedidos/onda</small></div><div class="cmp"><span class="delta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg><span class="d">−13,6 %</span></span><span>set 3,75 vs ago 4,34</span></div><div class="ctx">Pedidos distintos por onda.</div><span class="more"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></button>
+<button type="button" class="kpi"><div class="q"><span>Que parte dos pedidos é partida?</span><span class="pn">PN1</span></div>
+<div class="v num">12,3<small>%</small></div><div class="cmp"><span class="delta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg><span class="d">+1,3 p.p.</span></span><span>set 14,0 % vs ago 12,7 %</span></div><div class="ctx">4 024 de 32 634 pedidos.</div><span class="more"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></button>
+<button type="button" class="kpi"><div class="q"><span>Quantas unidades tem o pedido típico?</span><span class="pn">PN3</span></div>
+<div class="v num">2<small>unid. (mediana)</small></div><div class="cmp"><span>média 6,99 · p90 13</span></div><div class="ctx">Distribuição muito enviesada.</div><span class="more"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></button>
+<button type="button" class="kpi"><div class="q"><span>As ondas atravessam mais de um corredor?</span><span class="pn">PN1 · PN2</span></div>
+<div class="v num">87,8<small>% das ondas</small></div><div class="cmp"><span style="color:var(--text-3)">Sem comparação para este indicador</span></div><div class="ctx">Só picks do layout.</div><span class="more"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></button>
+</div>
+<div class="cols" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">
+<div class="panel"><div class="ph2"><h3>Como se distribuem as ondas por n.º de pedidos?<span class="rule">Ondas por faixa de pedidos distintos</span></h3><span class="pn">PN1</span></div>
+<svg class="chart" viewBox="0 0 760 210" role="img" aria-label="Gráfico de colunas"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-line" x1="0" y1="0" x2="0" y2="6"></line></pattern></defs><line class="grid" x1="44" y1="164.0" x2="756" y2="164.0"></line><text class="ta-e" x="36" y="168.0">0</text><line class="grid" x1="44" y1="128.5" x2="756" y2="128.5"></line><text class="ta-e" x="36" y="132.5">1 000</text><line class="grid" x1="44" y1="93.0" x2="756" y2="93.0"></line><text class="ta-e" x="36" y="97.0">2 000</text><line class="grid" x1="44" y1="57.5" x2="756" y2="57.5"></line><text class="ta-e" x="36" y="61.5">3 000</text><line class="grid" x1="44" y1="22.0" x2="756" y2="22.0"></line><text class="ta-e" x="36" y="26.0">4 000</text><line class="base" x1="44" y1="164" x2="756" y2="164"></line><g class="b hl"><title>1: 3 751</title><rect class="hit" x="44.0" y="22" width="118.0" height="142" rx="6"></rect><path d="M62.9,164.0 V34.8 Q62.9,30.8 66.9,30.8 H139.1 Q143.1,30.8 143.1,34.8 V164.0 Z"></path><text class="val ta-m" x="103.0" y="23.8">3 751</text><text class="lab ta-m" x="103.0" y="183">1</text><text class="ta-m" x="103.0" y="198">38,3 %</text></g><g class="b"><title>2: 913</title><rect class="hit" x="162.0" y="22" width="118.0" height="142" rx="6"></rect><path d="M180.9,164.0 V135.6 Q180.9,131.6 184.9,131.6 H257.1 Q261.1,131.6 261.1,135.6 V164.0 Z"></path><text class="val ta-m" x="221.0" y="124.6">913</text><text class="lab ta-m" x="221.0" y="183">2</text><text class="ta-m" x="221.0" y="198">9,3 %</text></g><g class="b"><title>3–5: 2 383</title><rect class="hit" x="280.0" y="22" width="118.0" height="142" rx="6"></rect><path d="M298.9,164.0 V83.4 Q298.9,79.4 302.9,79.4 H375.1 Q379.1,79.4 379.1,83.4 V164.0 Z"></path><text class="val ta-m" x="339.0" y="72.4">2 383</text><text class="lab ta-m" x="339.0" y="183">3–5</text><text class="ta-m" x="339.0" y="198">24,4 %</text></g><g class="b"><title>6–10: 2 054</title><rect class="hit" x="398.0" y="22" width="118.0" height="142" rx="6"></rect><path d="M416.9,164.0 V95.1 Q416.9,91.1 420.9,91.1 H493.1 Q497.1,91.1 497.1,95.1 V164.0 Z"></path><text class="val ta-m" x="457.0" y="84.1">2 054</text><text class="lab ta-m" x="457.0" y="183">6–10</text><text class="ta-m" x="457.0" y="198">21,0 %</text></g><g class="b"><title>11–20: 641</title><rect class="hit" x="516.0" y="22" width="118.0" height="142" rx="6"></rect><path d="M534.9,164.0 V145.2 Q534.9,141.2 538.9,141.2 H611.1 Q615.1,141.2 615.1,145.2 V164.0 Z"></path><text class="val ta-m" x="575.0" y="134.2">641</text><text class="lab ta-m" x="575.0" y="183">11–20</text><text class="ta-m" x="575.0" y="198">6,6 %</text></g><g class="b"><title>> 20: 42</title><rect class="hit" x="634.0" y="22" width="118.0" height="142" rx="6"></rect><path d="M652.9,164.0 V164.0 Q652.9,162.5 654.4,162.5 H731.6 Q733.1,162.5 733.1,164.0 V164.0 Z"></path><text class="val ta-m" x="693.0" y="155.5">42</text><text class="lab ta-m" x="693.0" y="183">> 20</text><text class="ta-m" x="693.0" y="198">0,4 %</text></g></svg>
+<p class="sent"><b>3 751 ondas (38,3 %) têm um único pedido.</b> A média é 4,07 pedidos por onda.</p></div>
+<div class="panel"><div class="ph2"><h3>Quantos corredores atravessa cada onda?<span class="rule">Ondas por n.º de corredores distintos · só picks do layout</span></h3><span class="pn">PN1 · PN2</span></div>
+<svg class="chart" viewBox="0 0 760 210" role="img" aria-label="Gráfico de colunas"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-line" x1="0" y1="0" x2="0" y2="6"></line></pattern></defs><line class="grid" x1="44" y1="176.0" x2="756" y2="176.0"></line><text class="ta-e" x="36" y="180.0">0</text><line class="grid" x1="44" y1="137.5" x2="756" y2="137.5"></line><text class="ta-e" x="36" y="141.5">400</text><line class="grid" x1="44" y1="99.0" x2="756" y2="99.0"></line><text class="ta-e" x="36" y="103.0">800</text><line class="grid" x1="44" y1="60.5" x2="756" y2="60.5"></line><text class="ta-e" x="36" y="64.5">1 200</text><line class="grid" x1="44" y1="22.0" x2="756" y2="22.0"></line><text class="ta-e" x="36" y="26.0">1 600</text><line class="base" x1="44" y1="176" x2="756" y2="176"></line><g class="b"><title>1: 1 114</title><rect class="hit" x="44.0" y="22" width="64.4" height="154" rx="6"></rect><path d="M54.3,176.0 V72.8 Q54.3,68.8 58.3,68.8 H94.1 Q98.1,68.8 98.1,72.8 V176.0 Z"></path><text class="val ta-m" x="76.2" y="61.8">1 114</text><text class="lab ta-m" x="76.2" y="195">1</text></g><g class="b"><title>2: 896</title><rect class="hit" x="108.4" y="22" width="64.4" height="154" rx="6"></rect><path d="M118.7,176.0 V93.8 Q118.7,89.8 122.7,89.8 H158.4 Q162.4,89.8 162.4,93.8 V176.0 Z"></path><text class="val ta-m" x="140.5" y="82.8">896</text><text class="lab ta-m" x="140.5" y="195">2</text></g><g class="b"><title>3: 1 076</title><rect class="hit" x="172.7" y="22" width="64.4" height="154" rx="6"></rect><path d="M183.0,176.0 V76.4 Q183.0,72.4 187.0,72.4 H222.8 Q226.8,72.4 226.8,76.4 V176.0 Z"></path><text class="val ta-m" x="204.9" y="65.4">1 076</text><text class="lab ta-m" x="204.9" y="195">3</text></g><g class="b"><title>4: 1 380</title><rect class="hit" x="237.1" y="22" width="64.4" height="154" rx="6"></rect><path d="M247.4,176.0 V47.2 Q247.4,43.2 251.4,43.2 H287.2 Q291.2,43.2 291.2,47.2 V176.0 Z"></path><text class="val ta-m" x="269.3" y="36.2">1 380</text><text class="lab ta-m" x="269.3" y="195">4</text></g><g class="b"><title>5: 1 337</title><rect class="hit" x="301.5" y="22" width="64.4" height="154" rx="6"></rect><path d="M311.8,176.0 V51.3 Q311.8,47.3 315.8,47.3 H351.5 Q355.5,47.3 355.5,51.3 V176.0 Z"></path><text class="val ta-m" x="333.6" y="40.3">1 337</text><text class="lab ta-m" x="333.6" y="195">5</text></g><g class="b"><title>6: 1 309</title><rect class="hit" x="365.8" y="22" width="64.4" height="154" rx="6"></rect><path d="M376.1,176.0 V54.0 Q376.1,50.0 380.1,50.0 H415.9 Q419.9,50.0 419.9,54.0 V176.0 Z"></path><text class="val ta-m" x="398.0" y="43.0">1 309</text><text class="lab ta-m" x="398.0" y="195">6</text></g><g class="b"><title>7: 1 097</title><rect class="hit" x="430.2" y="22" width="64.4" height="154" rx="6"></rect><path d="M440.5,176.0 V74.4 Q440.5,70.4 444.5,70.4 H480.2 Q484.2,70.4 484.2,74.4 V176.0 Z"></path><text class="val ta-m" x="462.4" y="63.4">1 097</text><text class="lab ta-m" x="462.4" y="195">7</text></g><g class="b"><title>8: 631</title><rect class="hit" x="494.5" y="22" width="64.4" height="154" rx="6"></rect><path d="M504.8,176.0 V119.3 Q504.8,115.3 508.8,115.3 H544.6 Q548.6,115.3 548.6,119.3 V176.0 Z"></path><text class="val ta-m" x="526.7" y="108.3">631</text><text class="lab ta-m" x="526.7" y="195">8</text></g><g class="b"><title>9: 253</title><rect class="hit" x="558.9" y="22" width="64.4" height="154" rx="6"></rect><path d="M569.2,176.0 V155.6 Q569.2,151.6 573.2,151.6 H609.0 Q613.0,151.6 613.0,155.6 V176.0 Z"></path><text class="val ta-m" x="591.1" y="144.6">253</text><text class="lab ta-m" x="591.1" y="195">9</text></g><g class="b"><title>10: 47</title><rect class="hit" x="623.3" y="22" width="64.4" height="154" rx="6"></rect><path d="M633.6,176.0 V175.5 Q633.6,171.5 637.6,171.5 H673.3 Q677.3,171.5 677.3,175.5 V176.0 Z"></path><text class="val ta-m" x="655.5" y="164.5">47</text><text class="lab ta-m" x="655.5" y="195">10</text></g><g class="b"><title>11: 3</title><rect class="hit" x="687.6" y="22" width="64.4" height="154" rx="6"></rect><path d="M697.9,176.0 V176.0 Q697.9,175.7 698.2,175.7 H741.4 Q741.7,175.7 741.7,176.0 V176.0 Z"></path><text class="val ta-m" x="719.8" y="168.7">3</text><text class="lab ta-m" x="719.8" y="195">11</text></g><path class="brk" d="M112.4,18 V10 H748.0 V18"></path><text class="brk-t ta-m" x="430.2" y="7">87,8 % com 2 ou mais corredores</text></svg>
+<p class="sent"><b>8 029 de 9 143 ondas</b> passam por 2 ou mais corredores; o mais frequente são 4 corredores (1 380 ondas).</p></div>
+<div class="panel"><div class="ph2"><h3>Quantas unidades tem cada pedido?<span class="rule">Pedidos por faixa de unidades · visual de pedido</span></h3><span class="pn">PN3</span></div>
+<svg class="chart" viewBox="0 0 760 210" role="img" aria-label="Gráfico de colunas"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-line" x1="0" y1="0" x2="0" y2="6"></line></pattern></defs><line class="grid" x1="44" y1="176.0" x2="756" y2="176.0"></line><text class="ta-e" x="36" y="180.0">0</text><line class="grid" x1="44" y1="137.5" x2="756" y2="137.5"></line><text class="ta-e" x="36" y="141.5">4 000</text><line class="grid" x1="44" y1="99.0" x2="756" y2="99.0"></line><text class="ta-e" x="36" y="103.0">8 000</text><line class="grid" x1="44" y1="60.5" x2="756" y2="60.5"></line><text class="ta-e" x="36" y="64.5">12 000</text><line class="grid" x1="44" y1="22.0" x2="756" y2="22.0"></line><text class="ta-e" x="36" y="26.0">16 000</text><line class="base" x1="44" y1="176" x2="756" y2="176"></line><g class="b hl"><title>0–1: 14 809</title><rect class="hit" x="44.0" y="22" width="101.1" height="154" rx="6"></rect><path d="M60.2,176.0 V37.5 Q60.2,33.5 64.2,33.5 H125.0 Q129.0,33.5 129.0,37.5 V176.0 Z"></path><text class="val ta-m" x="94.6" y="26.5">14 809</text><text class="lab ta-m" x="94.6" y="195">0–1</text></g><g class="b"><title>2: 5 718</title><rect class="hit" x="145.1" y="22" width="101.1" height="154" rx="6"></rect><path d="M161.3,176.0 V125.0 Q161.3,121.0 165.3,121.0 H226.1 Q230.1,121.0 230.1,125.0 V176.0 Z"></path><text class="val ta-m" x="195.7" y="114.0">5 718</text><text class="lab ta-m" x="195.7" y="195">2</text></g><g class="b"><title>3–5: 5 236</title><rect class="hit" x="246.3" y="22" width="101.1" height="154" rx="6"></rect><path d="M262.5,176.0 V129.6 Q262.5,125.6 266.5,125.6 H327.2 Q331.2,125.6 331.2,129.6 V176.0 Z"></path><text class="val ta-m" x="296.9" y="118.6">5 236</text><text class="lab ta-m" x="296.9" y="195">3–5</text></g><g class="b"><title>6–10: 2 936</title><rect class="hit" x="347.4" y="22" width="101.1" height="154" rx="6"></rect><path d="M363.6,176.0 V151.7 Q363.6,147.7 367.6,147.7 H428.4 Q432.4,147.7 432.4,151.7 V176.0 Z"></path><text class="val ta-m" x="398.0" y="140.7">2 936</text><text class="lab ta-m" x="398.0" y="195">6–10</text></g><g class="b"><title>11–20: 1 998</title><rect class="hit" x="448.6" y="22" width="101.1" height="154" rx="6"></rect><path d="M464.8,176.0 V160.8 Q464.8,156.8 468.8,156.8 H529.5 Q533.5,156.8 533.5,160.8 V176.0 Z"></path><text class="val ta-m" x="499.1" y="149.8">1 998</text><text class="lab ta-m" x="499.1" y="195">11–20</text></g><g class="b"><title>21–50: 1 337</title><rect class="hit" x="549.7" y="22" width="101.1" height="154" rx="6"></rect><path d="M565.9,176.0 V167.1 Q565.9,163.1 569.9,163.1 H630.7 Q634.7,163.1 634.7,167.1 V176.0 Z"></path><text class="val ta-m" x="600.3" y="156.1">1 337</text><text class="lab ta-m" x="600.3" y="195">21–50</text></g><g class="b"><title>> 50: 600</title><rect class="hit" x="650.9" y="22" width="101.1" height="154" rx="6"></rect><path d="M667.0,176.0 V174.2 Q667.0,170.2 671.0,170.2 H731.8 Q735.8,170.2 735.8,174.2 V176.0 Z"></path><text class="val ta-m" x="701.4" y="163.2">600</text><text class="lab ta-m" x="701.4" y="195">> 50</text></g></svg>
+<p class="sent"><b>45 % dos pedidos têm 0 ou 1 unidade</b>; 600 pedidos têm mais de 50 e puxam a média para 6,99.</p></div>
+<div class="panel"><div class="ph2"><h3>Em quantas ondas está cada pedido?<span class="rule">Pedidos por n.º de ondas distintas</span></h3><span class="pn">PN1</span></div>
+<svg class="chart" viewBox="0 0 760 210" role="img" aria-label="Gráfico de colunas"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-line" x1="0" y1="0" x2="0" y2="6"></line></pattern></defs><line class="grid" x1="44" y1="176.0" x2="756" y2="176.0"></line><text class="ta-e" x="36" y="180.0">0</text><line class="grid" x1="44" y1="137.5" x2="756" y2="137.5"></line><text class="ta-e" x="36" y="141.5">8 000</text><line class="grid" x1="44" y1="99.0" x2="756" y2="99.0"></line><text class="ta-e" x="36" y="103.0">16 000</text><line class="grid" x1="44" y1="60.5" x2="756" y2="60.5"></line><text class="ta-e" x="36" y="64.5">24 000</text><line class="grid" x1="44" y1="22.0" x2="756" y2="22.0"></line><text class="ta-e" x="36" y="26.0">32 000</text><line class="base" x1="44" y1="176" x2="756" y2="176"></line><g class="b"><title>1 onda: 28 610</title><rect class="hit" x="44.0" y="22" width="118.0" height="154" rx="6"></rect><path d="M62.9,176.0 V42.3 Q62.9,38.3 66.9,38.3 H139.1 Q143.1,38.3 143.1,42.3 V176.0 Z"></path><text class="val ta-m" x="103.0" y="31.3">28 610</text><text class="lab ta-m" x="103.0" y="195">1 onda</text></g><g class="b"><title>2: 3 170</title><rect class="hit" x="162.0" y="22" width="118.0" height="154" rx="6"></rect><path d="M180.9,176.0 V164.7 Q180.9,160.7 184.9,160.7 H257.1 Q261.1,160.7 261.1,164.7 V176.0 Z"></path><text class="val ta-m" x="221.0" y="153.7">3 170</text><text class="lab ta-m" x="221.0" y="195">2</text></g><g class="b"><title>3: 428</title><rect class="hit" x="280.0" y="22" width="118.0" height="154" rx="6"></rect><path d="M298.9,176.0 V176.0 Q298.9,173.9 300.9,173.9 H377.1 Q379.1,173.9 379.1,176.0 V176.0 Z"></path><text class="val ta-m" x="339.0" y="166.9">428</text><text class="lab ta-m" x="339.0" y="195">3</text></g><g class="b"><title>4–5: 247</title><rect class="hit" x="398.0" y="22" width="118.0" height="154" rx="6"></rect><path d="M416.9,176.0 V176.0 Q416.9,174.8 418.1,174.8 H495.9 Q497.1,174.8 497.1,176.0 V176.0 Z"></path><text class="val ta-m" x="457.0" y="167.8">247</text><text class="lab ta-m" x="457.0" y="195">4–5</text></g><g class="b"><title>6–10: 120</title><rect class="hit" x="516.0" y="22" width="118.0" height="154" rx="6"></rect><path d="M534.9,176.0 V176.0 Q534.9,175.4 535.5,175.4 H614.5 Q615.1,175.4 615.1,176.0 V176.0 Z"></path><text class="val ta-m" x="575.0" y="168.4">120</text><text class="lab ta-m" x="575.0" y="195">6–10</text></g><g class="b"><title>> 10: 59</title><rect class="hit" x="634.0" y="22" width="118.0" height="154" rx="6"></rect><path d="M652.9,176.0 V176.0 Q652.9,175.7 653.2,175.7 H732.8 Q733.1,175.7 733.1,176.0 V176.0 Z"></path><text class="val ta-m" x="693.0" y="168.7">59</text><text class="lab ta-m" x="693.0" y="195">> 10</text></g><path class="brk" d="M166.0,18 V10 H748.0 V18"></path><text class="brk-t ta-m" x="457.0" y="7">4 024 pedidos partidos (12,3 %)</text></svg>
+<p class="sent"><b>3 170 pedidos estão em 2 ondas</b>; 59 estão em mais de 10. Os partidos concentram-se nos pedidos grandes.</p></div>
+</div></main></div></body></html>

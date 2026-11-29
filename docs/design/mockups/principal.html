@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Principal · Armazém de calçado (mockup)</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><style>
+:root{
+  --bg:#0D0F12; --surface:#15181D; --surface-2:#1C2026; --surface-3:#242A31;
+  --line:#262B33; --line-strong:#363C46;
+  --text:#ECEEF2; --text-2:#AEB5BF; --text-3:#8A929E;
+  --accent:#FF8A3D; --accent-strong:#FFA466; --accent-ink:#1A0E05;
+  --accent-soft:rgba(255,138,61,.14); --accent-line:rgba(255,138,61,.5);
+  --abc-a:#C9D1FF; --abc-b:#8E9BF0; --abc-c:#6573CF;
+  --bar:#5F6773; --bar-hover:#7C8592;
+  --shadow:0 14px 32px -18px rgba(0,0,0,.75);
+  --r:10px; --r-sm:7px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --font:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[data-theme="light"]{
+  --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#F0F2F5; --surface-3:#E6E9EE;
+  --line:#E3E6EB; --line-strong:#CDD2D9;
+  --text:#14171C; --text-2:#4A525E; --text-3:#636B77;
+  --accent:#C2410C; --accent-strong:#9A3412; --accent-ink:#FFFFFF;
+  --accent-soft:rgba(194,65,12,.10); --accent-line:rgba(194,65,12,.45);
+  --abc-a:#26318A; --abc-b:#4D5BC2; --abc-c:#7884D6;
+  --bar:#7A828E; --bar-hover:#5C6470;
+  --shadow:0 14px 32px -20px rgba(20,23,28,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.45;
+  font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased;accent-color:var(--accent);caret-color:var(--accent)}
+::selection{background:var(--accent-soft);color:var(--text)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.num{font-variant-numeric:tabular-nums}
+
+/* shell */
+.app{display:flex;flex-wrap:wrap;min-height:1080px;width:100%}
+.side{flex:0 0 232px;background:var(--surface);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 8px}
+.brand-mark{width:26px;height:26px;border-radius:7px;background:var(--accent);display:grid;place-items:center}
+.brand-mark svg{width:16px;height:16px;stroke:var(--accent-ink)}
+.brand b{font-size:14px;font-weight:600;letter-spacing:-.01em;display:block}
+.brand span{font-size:12px;color:var(--text-3)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r-sm);color:var(--text-2);font-size:14px;
+  transition:background .18s var(--ease),color .18s var(--ease)}
+.nav a:hover{background:var(--surface-2);color:var(--text)}
+.nav a:active{background:var(--surface-3)}
+.nav a.on{background:var(--surface-2);color:var(--text);font-weight:500}
+.nav a.on svg{stroke:var(--accent)}
+.nav svg{width:18px;height:18px;flex:none}
+.nav .pnr{margin-left:auto;font-size:11px;color:var(--text-3)}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:14px 8px 0;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--text-3)}
+.side-foot .ok{display:flex;gap:8px;align-items:flex-start;color:var(--text-2)}
+.side-foot .ok svg{width:16px;height:16px;stroke:var(--accent);flex:none;margin-top:1px}
+.theme{display:flex;gap:4px;margin-top:4px}
+.theme button{flex:1;border:1px solid var(--line);background:transparent;border-radius:6px;padding:5px 0;font-size:12px;color:var(--text-3);cursor:pointer}
+.theme button.on{background:var(--surface-2);color:var(--text);border-color:var(--line-strong)}
+
+svg.i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+.main{flex:999 1 560px;min-width:0;padding:18px 28px 22px;display:flex;flex-direction:column;gap:14px}
+
+/* filtros */
+.filters{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12px;color:var(--text-3)}
+.input{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);
+  color:var(--text);font-size:14px;transition:border-color .18s var(--ease),background .18s var(--ease)}
+.input:hover{border-color:var(--line-strong)}
+.input svg{width:16px;height:16px;stroke:var(--text-3)}
+.input .ph{color:var(--text-3)}
+.seg{display:flex;height:36px;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;background:var(--surface-2)}
+.seg button{border:0;background:transparent;padding:0 13px;display:flex;align-items:center;gap:7px;cursor:pointer;color:var(--text-2);
+  border-right:1px solid var(--line);transition:background .18s var(--ease),color .18s var(--ease)}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--surface-3);color:var(--text)}
+.seg button.on{background:var(--accent-soft);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent-line)}
+.sw{width:9px;height:9px;border-radius:3px;display:inline-block}
+.sw-a{background:var(--abc-a)}.sw-b{background:var(--abc-b)}.sw-c{background:var(--abc-c)}
+.btn{height:36px;padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--line-strong);background:transparent;color:var(--text);
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;transition:background .18s var(--ease),transform .12s var(--ease),border-color .18s var(--ease)}
+.btn:hover{background:var(--surface-2)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:16px;height:16px}
+.btn-p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn-p:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
+.btn-g{border-color:transparent;color:var(--text-2)}
+.btn-g:hover{color:var(--text)}
+.filters .spacer{flex:1}
+.scope{font-size:12px;color:var(--text-3);display:flex;align-items:center;gap:6px}
+.scope svg{width:14px;height:14px}
+
+/* cabeçalho de página */
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.head h1{margin:0 0 4px;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.head p{margin:0;color:var(--text-2);font-size:14.5px;max-width:110ch}
+.head p b{color:var(--text);font-weight:600}
+.pn{display:inline-flex;align-items:center;height:20px;padding:0 7px;border:1px solid var(--line-strong);border-radius:999px;font-size:11px;
+  color:var(--text-3);font-weight:500;letter-spacing:.02em;white-space:nowrap;vertical-align:middle}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2)}
+.crumb a{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);transition:background .18s var(--ease)}
+.crumb a:hover{background:var(--surface-2);color:var(--text)}
+.crumb svg{width:14px;height:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 6px 0 12px;border-radius:999px;background:var(--accent-soft);
+  box-shadow:inset 0 0 0 1px var(--accent-line);color:var(--text);font-size:13px}
+.chip button{width:22px;height:22px;border-radius:999px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--text-2)}
+.chip button:hover{background:var(--surface-3);color:var(--text)}
+.chip svg{width:14px;height:14px}
+
+/* faixas de hipótese (lente: passar o rato numa faixa atenua as outras) */
+.lanes{display:grid;grid-template-columns:2fr 1.3fr 2fr;gap:16px;flex:1;min-height:0}
+.lane{display:flex;flex-direction:column;gap:10px;min-width:0;transition:opacity .22s var(--ease),filter .22s var(--ease)}
+.lanes:has(.lane:hover) .lane:not(:hover){opacity:.42;filter:saturate(.5)}
+.lane-h{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:600;color:var(--text-2);letter-spacing:.01em}
+.lane-h .bar{flex:1;height:1px;background:var(--line)}
+.lane-h .hint{font-weight:400;color:var(--text-3);font-size:12px}
+.kpis{display:grid;gap:10px}
+.k2{grid-template-columns:1fr 1fr}
+
+/* KPI */
+.kpi{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;padding:14px 16px 13px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r);cursor:pointer;transition:background .18s var(--ease),border-color .18s var(--ease),transform .22s var(--ease),box-shadow .22s var(--ease)}
+.kpi:hover{background:var(--surface-2);border-color:var(--line-strong);transform:translateY(-2px);box-shadow:var(--shadow)}
+.kpi:active{transform:translateY(0) scale(.995);background:var(--surface-3)}
+.kpi .q{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--text-2);line-height:1.3}
+.kpi .v{font-size:36px;line-height:1.05;font-weight:600;letter-spacing:-.03em;color:var(--text)}
+.kpi .v small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--text-2);margin-left:6px}
+.kpi .cmp{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-2)}
+.kpi .cmp svg{width:14px;height:14px}
+.kpi .cmp .d{color:var(--text);font-weight:600}
+.kpi .ctx{font-size:12px;color:var(--text-3);line-height:1.35}
+.kpi.hl{border-color:var(--accent-line)}
+.kpi .more{position:absolute;right:12px;bottom:11px;opacity:0;transform:translateX(-4px);transition:opacity .18s var(--ease),transform .18s var(--ease);color:var(--accent)}
+.kpi .more svg{width:16px;height:16px}
+.kpi:hover .more{opacity:1;transform:none}
+
+/* painéis */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.panel.grow{flex:1}
+.ph2{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ph2 h3{margin:0;font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-.005em;text-wrap:balance}
+.ph2 .rule{display:block;font-size:12px;color:var(--text-3);font-weight:400;margin-top:2px}
+.sent{margin:0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--text-2);line-height:1.45}
+.sent b{color:var(--text);font-weight:600}
+.lim{display:flex;gap:7px;align-items:flex-start;font-size:12px;color:var(--text-3);line-height:1.35;margin:0}
+.lim svg{width:14px;height:14px;flex:none;margin-top:1px}
+
+/* barras horizontais (HTML) */
+.hb{display:flex;flex-direction:column;flex:1;justify-content:space-evenly}
+.hb-row{display:grid;grid-template-columns:104px 1fr 128px;align-items:center;gap:10px;padding:4px 6px;margin:0 -6px;border-radius:6px;cursor:default;transition:background .15s var(--ease)}
+.hb-row:hover{background:var(--surface-2)}
+.hb-l{font-size:13px;color:var(--text-2)}
+.hb-t{height:18px;background:transparent;border-radius:0 4px 4px 0;position:relative}
+.hb-f{height:100%;background:var(--bar);border-radius:0 4px 4px 0;transition:background .15s var(--ease)}
+.hb-row:hover .hb-f{background:var(--bar-hover)}
+.hb-row.hl .hb-f{background:var(--accent)}
+.hb-v{font-size:13px;color:var(--text);text-align:right}
+.hb-v span{color:var(--text-3)}
+
+/* tabela de referências com barra e drill-through */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font-weight:500;color:var(--text-3);text-align:left;font-size:12px;padding:0 8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th.r,.tbl td.r{text-align:right}
+.tbl th button{border:0;background:none;padding:0;color:inherit;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+.tbl th button:hover{color:var(--text)}
+.tbl th svg{width:12px;height:12px}
+.tbl td{padding:0;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td > a,.tbl td > span{display:flex;align-items:center;gap:8px;padding:7px 8px;min-height:34px}
+.tbl tbody tr{transition:background .15s var(--ease)}
+.tbl tbody tr:hover{background:var(--surface-2)}
+.tbl tbody tr.sel{background:var(--accent-soft)}
+.tbl tbody tr.sel td:first-child a{color:var(--text);font-weight:600}
+.ref{font-weight:500;color:var(--text)}
+.tag{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;font-size:11px;font-weight:700;color:#0D0F12}
+.tag-a{background:var(--abc-a)}.tag-b{background:var(--abc-b)}.tag-c{background:var(--abc-c);color:#fff}
+[data-theme="light"] .tag-a,[data-theme="light"] .tag-b{color:#fff}[data-theme="light"] .tag-c{color:#0D0F12}
+.mini{flex:1;height:8px;border-radius:0 3px 3px 0;background:transparent;min-width:60px}
+.mini i{display:block;height:100%;background:var(--bar);border-radius:0 3px 3px 0;transition:background .15s var(--ease)}
+.tbl tbody tr:hover .mini i{background:var(--bar-hover)}
+.tbl tbody tr.sel .mini i{background:var(--accent)}
+.go{opacity:0;transform:translateX(-4px);transition:opacity .15s var(--ease),transform .15s var(--ease);color:var(--accent);display:inline-flex}
+.go svg{width:16px;height:16px}
+.tbl tbody tr:hover .go{opacity:1;transform:none}
+
+/* gráficos SVG */
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{fill:var(--text-3);font-size:12px;font-family:var(--font)}
+.chart .lab{fill:var(--text-2);font-size:12.5px}
+.chart .val{fill:var(--text);font-size:12.5px;font-weight:600}
+.chart .ta-m{text-anchor:middle}.chart .ta-e{text-anchor:end}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .base{stroke:var(--line-strong);stroke-width:1}
+.chart .ref80{stroke:var(--text-3);stroke-width:1;stroke-dasharray:4 4}
+.chart g.b{cursor:pointer}
+.chart g.b path{fill:var(--bar);transition:fill .15s var(--ease)}
+.chart g.b:hover path{fill:var(--bar-hover)}
+.chart g.b.hl path{fill:var(--accent)}
+.chart g.b.hl:hover path{fill:var(--accent-strong)}
+.chart g.b.sel path{fill:var(--accent)}
+.chart g.b .hit{fill:transparent}
+.chart g.b:hover .hit{fill:var(--surface-2)}
+.chart .hatch-line{stroke:var(--bar);stroke-width:2}
+.chart g.b.part path.fillp{fill:url(#hatch)}
+.chart g.b.part path{fill:var(--surface-3)}
+.chart .curve{fill:none;stroke-width:2.5;stroke-linejoin:round}
+.chart .cA{stroke:var(--abc-a)}.chart .cB{stroke:var(--abc-b)}.chart .cC{stroke:var(--abc-c)}
+.chart .aA{fill:var(--abc-a);opacity:.13}.chart .aB{fill:var(--abc-b);opacity:.13}.chart .aC{fill:var(--abc-c);opacity:.13}
+.chart .dot{fill:var(--accent);stroke:var(--surface);stroke-width:3}
+.chart .vline{stroke:var(--accent-line);stroke-width:1;stroke-dasharray:3 3}
+.chart .spark{fill:none;stroke:var(--text-2);stroke-width:2;stroke-linejoin:round}
+.chart .spk-dot{fill:var(--text-2)}
+.chart .spk-hl{fill:var(--accent);stroke:var(--surface);stroke-width:2.5}
+.chart .brk{stroke:var(--accent-line);stroke-width:1.5;fill:none}
+.chart .brk-t{fill:var(--accent);font-weight:600;font-size:12.5px}
+
+/* tooltip */
+.tipwrap{position:relative}
+.tip{position:absolute;z-index:5;min-width:208px;padding:10px 12px;background:var(--surface-3);border:1px solid var(--line-strong);border-radius:8px;box-shadow:var(--shadow);font-size:12.5px;pointer-events:none}
+.tip .tt{font-weight:600;color:var(--text);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.tip dl{margin:0;display:grid;grid-template-columns:auto auto;gap:3px 14px}
+.tip dt{color:var(--text-3)}
+.tip dd{margin:0;text-align:right;color:var(--text)}
+.tip .warn{margin-top:7px;padding-top:7px;border-top:1px solid var(--line-strong);color:var(--accent);font-size:12px}
+
+/* legendas */
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--text-2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend b{color:var(--text);font-weight:600}
+.hatchsw{width:12px;height:12px;border-radius:3px;background:repeating-linear-gradient(135deg,var(--bar) 0 2px,var(--surface-3) 2px 5px)}
+
+/* faixa de contexto */
+.strip{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.strip .panel{flex-direction:row;align-items:center;gap:16px;padding:11px 16px}
+.strip .t{font-size:13px;color:var(--text-2);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.strip .bign{font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--text)}
+.strip .sep{width:1px;align-self:stretch;background:var(--line)}
+.strip .lim{flex:1}
+
+/* grelhas de página */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-4k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.grid-3k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cols{display:grid;gap:14px;flex:1;min-height:0}
+
+/* comparação e qualidade */
+.cmpt{width:100%;border-collapse:collapse;font-size:13px}
+.cmpt th{font-weight:500;color:var(--text-3);font-size:12px;text-align:right;padding:0 0 6px;border-bottom:1px solid var(--line)}
+.cmpt th:first-child{text-align:left}
+.cmpt td{padding:8px 0;border-bottom:1px solid var(--line);text-align:right;color:var(--text)}
+.cmpt td:first-child{text-align:left;color:var(--text-2)}
+.cmpt tr:last-child td{border-bottom:0}
+.delta{display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.delta svg{width:13px;height:13px}
+.recon{display:flex;flex-direction:column;gap:8px}
+.recon .row{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;font-size:13px;color:var(--text-2)}
+.recon .row b{color:var(--text);text-align:right;font-weight:600}
+.recon .tr{height:12px;border-radius:0 4px 4px 0;background:var(--bar)}
+.recon .tr.alt{background:var(--text-3)}
+.limits{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--text-2)}
+.limits li{display:flex;gap:8px;align-items:flex-start}
+.limits svg{width:15px;height:15px;flex:none;margin-top:2px;stroke:var(--text-3)}
+.limits b{color:var(--text);font-weight:600}
+
+/* painel de detalhe (Localizações) */
+.detail{border-color:var(--accent-line)}
+.detail .dh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.detail .dh h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact{background:var(--surface-2);border-radius:8px;padding:10px 12px}
+.fact span{display:block;font-size:12px;color:var(--text-3)}
+.fact b{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.fact small{font-size:12px;color:var(--text-2);margin-left:4px}
+.loclist{display:flex;flex-direction:column}
+.loclist a{display:grid;grid-template-columns:90px 1fr 44px 18px;gap:10px;align-items:center;padding:7px 8px;margin:0 -8px;border-radius:6px;font-size:13px;transition:background .15s var(--ease)}
+.loclist a:hover{background:var(--surface-2)}
+.loclist a .mini{min-width:0}
+.loclist a:hover .go{opacity:1;transform:none}
+.sub{font-size:12px;color:var(--text-3);margin:0}
+
+/* sistema */
+.sys-sw{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.sws{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.sws i{display:block;height:54px}
+.sws div{padding:8px 10px;font-size:12px;color:var(--text-2)}
+.sws code{display:block;color:var(--text);font-size:12px}
+.state-row{display:flex;gap:12px;align-items:stretch}
+.state-row > div{flex:1;display:flex;flex-direction:column;gap:6px}
+.state-row .cap{font-size:12px;color:var(--text-3)}
+.force-hover{background:var(--surface-2)!important;border-color:var(--line-strong)!important;transform:translateY(-2px);box-shadow:var(--shadow)}
+.force-active{background:var(--surface-3)!important;transform:scale(.995)}
+.force-focus{outline:2px solid var(--accent);outline-offset:2px}
+</style></head><body><div class="app"><aside class="side" aria-label="Navegação">
+<div class="brand"><div class="brand-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg></div><div><b>Armazém de calçado</b><span>Operações · picking</span></div></div>
+<nav class="nav" aria-label="Páginas"><a href="principal.html" class="on" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg><span>Principal</span><span class="pnr">PN1–3</span></a><a href="ondas.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path></svg><span>Ondas</span><span class="pnr">PN1</span></a><a href="localizacoes.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"></path><path d="M6 18h12"></path><path d="M6 14h12"></path><rect x="6" y="10" width="12" height="12"></rect></svg><span>Localizações</span><span class="pnr">PN2</span></a><a href="tendencia.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg><span>Tendência e qualidade</span><span class="pnr">PN4</span></a></nav>
+<div class="side-foot">
+<div class="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><span>Verificado em pandas: 0 diferenças em 11 931 campos</span></div>
+<div>Dados de 05/01 a 19/10/2023<br>Data de criação do pedido</div>
+<div>122 370 linhas · 0 rejeitadas</div>
+<div class="theme" role="group" aria-label="Tema"><button type="button" class="on">Escuro</button><button type="button">Claro</button></div>
+</div></aside><main class="main"><form class="filters" aria-label="Filtros">
+<div class="field"><label for="f-per">Período · data de criação do pedido</label><div class="input" id="f-per"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path></svg><span>05/01/2023 – 19/10/2023</span></div></div>
+<div class="field"><label for="f-prod">Produto</label><div class="input" id="f-prod" style="width:230px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span class="ph">Todas as referências</span></div></div>
+<div class="field"><label>Classe ABC</label><div class="seg" role="group" aria-label="Classe ABC"><button type="button" class="on" aria-pressed="true">Todas</button><button type="button"><i class="sw sw-a"></i>A</button><button type="button"><i class="sw sw-b"></i>B</button><button type="button"><i class="sw sw-c"></i>C</button></div></div>
+<button type="button" class="btn btn-p">Aplicar filtros</button>
+<button type="button" class="btn btn-g">Limpar</button>
+<div class="spacer"></div>
+<button type="button" class="btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>A que gráficos se aplica cada filtro?</button>
+</form>
+<header class="head"><div><h1>Reorganizar as localizações ou mudar a constituição das ondas?</h1>
+<p><b>As duas hipóteses têm evidência.</b> 38 % das ondas têm um único pedido e 12,3 % dos pedidos são partidos entre ondas. Ao mesmo tempo, cada referência está espalhada por 42 localizações (mediana) e 29 % do armazém utilizável nunca é picado. A decisão é do grupo.</p></div>
+<div class="scope"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span>Sem filtros · ABC fixa no período completo</span></div></header>
+<div class="lanes">
+<section class="lane" aria-label="Evidência para mudar as ondas">
+<h2 class="lane-h">Mudar a constituição das ondas<span class="bar"></span><span class="pn">PN1</span></h2>
+<div class="kpis k2">
+<button type="button" class="kpi"><div class="q"><span>Quantos pedidos tem cada onda?</span><span class="pn">PN1</span></div>
+<div class="v num">4,07<small>pedidos/onda</small></div><div class="cmp"><span class="delta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg><span class="d">−13,6 %</span></span><span>set 3,75 vs ago 4,34</span></div><div class="ctx">Pedidos distintos. Um pedido em duas ondas conta uma vez em cada.</div><span class="more"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></button>
+<button type="button" class="kpi"><div class="q"><span>Que parte dos pedidos é partida por várias ondas?</span><span class="pn">PN1</span></div>
+<div class="v num">12,3<small>%</small></div><div class="cmp"><span class="delta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg><span class="d">+1,3 p.p.</span></span><span>set 14,0 % vs ago 12,7 %</span></div><div class="ctx">4 024 de 32 634 pedidos estão em mais de uma onda.</div><span class="more"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></button>
+</div>
+<div class="panel grow"><div class="ph2"><h3>Como se distribuem as ondas por n.º de pedidos?<span class="rule">Ondas por faixa de pedidos distintos</span></h3><span class="pn">PN1</span></div>
+<div class="hb"><div class="hb-row hl" title="1 pedido: 3 751 <span>· 38,3 %</span>"><span class="hb-l">1 pedido</span><div class="hb-t"><div class="hb-f" style="width:100.0%"></div></div><span class="hb-v num">3 751 <span>· 38,3 %</span></span></div><div class="hb-row" title="2 pedidos: 913 <span>· 9,3 %</span>"><span class="hb-l">2 pedidos</span><div class="hb-t"><div class="hb-f" style="width:24.3%"></div></div><span class="hb-v num">913 <span>· 9,3 %</span></span></div><div class="hb-row" title="3–5 pedidos: 2 383 <span>· 24,4 %</span>"><span class="hb-l">3–5 pedidos</span><div class="hb-t"><div class="hb-f" style="width:63.5%"></div></div><span class="hb-v num">2 383 <span>· 24,4 %</span></span></div><div class="hb-row" title="6–10 pedidos: 2 054 <span>· 21,0 %</span>"><span class="hb-l">6–10 pedidos</span><div class="hb-t"><div class="hb-f" style="width:54.8%"></div></div><span class="hb-v num">2 054 <span>· 21,0 %</span></span></div><div class="hb-row" title="11–20 pedidos: 641 <span>· 6,6 %</span>"><span class="hb-l">11–20 pedidos</span><div class="hb-t"><div class="hb-f" style="width:17.1%"></div></div><span class="hb-v num">641 <span>· 6,6 %</span></span></div><div class="hb-row" title="> 20 pedidos: 42 <span>· 0,4 %</span>"><span class="hb-l">> 20 pedidos</span><div class="hb-t"><div class="hb-f" style="width:1.1%"></div></div><span class="hb-v num">42 <span>· 0,4 %</span></span></div></div>
+<p class="sent"><b>38,3 % das ondas têm um único pedido</b> (3 751 de 9 784). Só 6,9 % têm mais de 10 pedidos.</p></div>
+</section>
+<section class="lane" aria-label="Evidência comum às duas hipóteses">
+<h2 class="lane-h">Serve as duas hipóteses<span class="bar"></span></h2>
+<button type="button" class="kpi"><div class="q"><span>As ondas atravessam mais de um corredor?</span><span class="pn">PN1 · PN2</span></div>
+<div class="v num">87,8<small>% das ondas</small></div><div class="cmp"><span style="color:var(--text-3)">Sem comparação para este indicador</span></div><div class="ctx">8 029 de 9 143 ondas com picks no layout. Fora do layout (11 % dos picks) não conta.</div><span class="more"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></button>
+<div class="panel grow"><div class="ph2"><h3>Quanto do volume concentra cada referência?<span class="rule">Classe ABC por unidades encomendadas · fixa</span></h3><span class="pn">PN3</span></div>
+<div class="tipwrap"><svg class="chart" viewBox="0 0 400 330" role="img" aria-label="Curva ABC: percentagem acumulada das unidades por referência"><line class="grid" x1="36" y1="300.0" x2="390" y2="300.0"></line><text class="ta-e" x="30" y="304.0">0 %</text><line class="grid" x1="36" y1="157.0" x2="390" y2="157.0"></line><text class="ta-e" x="30" y="161.0">50 %</text><line class="ref80" x1="36" y1="71.2" x2="390" y2="71.2"></line><text class="ta-e" x="30" y="75.2">80 %</text><line class="ref80" x1="36" y1="28.3" x2="390" y2="28.3"></line><text class="ta-e" x="30" y="32.3">95 %</text><line class="grid" x1="36" y1="14.0" x2="390" y2="14.0"></line><text class="ta-e" x="30" y="18.0">100 %</text><path class="aA" d="M36.0,300.0 L36.0,300.0 L37.7,277.3 L39.4,260.6 L41.1,248.6 L42.8,236.7 L44.5,225.8 L46.2,217.5 L47.9,209.6 L49.6,204.2 L51.3,199.5 L53.0,194.7 L54.7,190.0 L56.4,185.3 L58.1,180.7 L59.8,176.2 L61.5,171.9 L63.2,167.6 L64.9,163.4 L66.6,159.4 L68.3,155.4 L70.0,151.6 L71.7,147.8 L73.4,144.1 L75.1,140.4 L76.8,136.8 L78.5,133.3 L80.2,130.0 L82.0,126.8 L83.7,123.7 L85.4,120.5 L87.1,117.3 L88.8,114.4 L90.5,111.6 L92.2,108.8 L93.9,106.0 L95.6,103.3 L97.3,100.7 L99.0,98.3 L100.7,95.9 L102.4,93.7 L104.1,91.4 L105.8,89.3 L107.5,87.2 L109.2,85.2 L110.9,83.1 L112.6,81.1 L114.3,79.1 L116.0,77.3 L117.7,75.4 L119.4,73.5 L121.1,71.7 L122.8,69.9 L122.8,300.0 Z"></path><path class="aB" d="M122.8,300.0 L122.8,69.9 L124.5,68.1 L126.2,66.4 L127.9,64.7 L129.6,63.1 L131.3,61.7 L133.0,60.3 L134.7,59.1 L136.4,57.9 L138.1,56.8 L139.8,55.7 L141.5,54.6 L143.2,53.5 L144.9,52.4 L146.6,51.3 L148.3,50.3 L150.0,49.3 L151.7,48.4 L153.4,47.5 L155.1,46.6 L156.8,45.7 L158.5,44.9 L160.2,44.1 L161.9,43.3 L163.6,42.6 L165.3,41.8 L167.0,41.1 L168.8,40.4 L170.5,39.7 L172.2,39.0 L173.9,38.3 L175.6,37.6 L177.3,36.9 L179.0,36.3 L180.7,35.7 L182.4,35.1 L184.1,34.5 L185.8,34.0 L187.5,33.4 L189.2,32.9 L190.9,32.3 L192.6,31.8 L194.3,31.3 L196.0,30.8 L197.7,30.4 L199.4,29.9 L201.1,29.4 L202.8,29.0 L204.5,28.5 L206.2,28.1 L206.2,300.0 Z"></path><path class="aC" d="M206.2,300.0 L206.2,28.1 L207.9,27.7 L209.6,27.3 L211.3,26.9 L213.0,26.5 L214.7,26.1 L216.4,25.7 L218.1,25.4 L219.8,25.0 L221.5,24.7 L223.2,24.4 L224.9,24.0 L226.6,23.7 L228.3,23.4 L230.0,23.1 L231.7,22.8 L233.4,22.5 L235.1,22.3 L236.8,22.0 L238.5,21.7 L240.2,21.4 L241.9,21.2 L243.6,20.9 L245.3,20.7 L247.0,20.5 L248.7,20.3 L250.4,20.0 L252.1,19.8 L253.8,19.6 L255.5,19.4 L257.2,19.2 L259.0,19.0 L260.7,18.8 L262.4,18.6 L264.1,18.4 L265.8,18.2 L267.5,18.1 L269.2,17.9 L270.9,17.7 L272.6,17.6 L274.3,17.4 L276.0,17.3 L277.7,17.1 L279.4,17.0 L281.1,16.8 L282.8,16.7 L284.5,16.6 L286.2,16.5 L287.9,16.3 L289.6,16.3 L291.3,16.1 L293.0,16.1 L294.7,15.9 L296.4,15.9 L298.1,15.8 L299.8,15.7 L301.5,15.6 L303.2,15.5 L304.9,15.4 L306.6,15.3 L308.3,15.2 L310.0,15.2 L311.7,15.1 L313.4,15.0 L315.1,14.9 L316.8,14.9 L318.5,14.8 L320.2,14.8 L321.9,14.7 L323.6,14.7 L325.3,14.6 L327.0,14.6 L328.7,14.5 L330.4,14.5 L332.1,14.5 L333.8,14.4 L335.5,14.4 L337.2,14.3 L338.9,14.3 L340.6,14.3 L342.3,14.3 L344.0,14.2 L345.8,14.2 L347.5,14.2 L349.2,14.2 L350.9,14.1 L352.6,14.1 L354.3,14.1 L356.0,14.1 L357.7,14.1 L359.4,14.1 L361.1,14.1 L362.8,14.1 L364.5,14.1 L366.2,14.1 L367.9,14.0 L369.6,14.0 L371.3,14.0 L373.0,14.0 L374.7,14.0 L376.4,14.0 L378.1,14.0 L379.8,14.0 L381.5,14.0 L383.2,14.0 L384.9,14.0 L386.6,14.0 L388.3,14.0 L390.0,14.0 L390.0,300.0 Z"></path><polyline class="curve cA" points="36.0,300.0 37.7,277.3 39.4,260.6 41.1,248.6 42.8,236.7 44.5,225.8 46.2,217.5 47.9,209.6 49.6,204.2 51.3,199.5 53.0,194.7 54.7,190.0 56.4,185.3 58.1,180.7 59.8,176.2 61.5,171.9 63.2,167.6 64.9,163.4 66.6,159.4 68.3,155.4 70.0,151.6 71.7,147.8 73.4,144.1 75.1,140.4 76.8,136.8 78.5,133.3 80.2,130.0 82.0,126.8 83.7,123.7 85.4,120.5 87.1,117.3 88.8,114.4 90.5,111.6 92.2,108.8 93.9,106.0 95.6,103.3 97.3,100.7 99.0,98.3 100.7,95.9 102.4,93.7 104.1,91.4 105.8,89.3 107.5,87.2 109.2,85.2 110.9,83.1 112.6,81.1 114.3,79.1 116.0,77.3 117.7,75.4 119.4,73.5 121.1,71.7 122.8,69.9"></polyline><text class="lab ta-m" x="79.4" y="322">A · 51 ref.</text><polyline class="curve cB" points="122.8,69.9 124.5,68.1 126.2,66.4 127.9,64.7 129.6,63.1 131.3,61.7 133.0,60.3 134.7,59.1 136.4,57.9 138.1,56.8 139.8,55.7 141.5,54.6 143.2,53.5 144.9,52.4 146.6,51.3 148.3,50.3 150.0,49.3 151.7,48.4 153.4,47.5 155.1,46.6 156.8,45.7 158.5,44.9 160.2,44.1 161.9,43.3 163.6,42.6 165.3,41.8 167.0,41.1 168.8,40.4 170.5,39.7 172.2,39.0 173.9,38.3 175.6,37.6 177.3,36.9 179.0,36.3 180.7,35.7 182.4,35.1 184.1,34.5 185.8,34.0 187.5,33.4 189.2,32.9 190.9,32.3 192.6,31.8 194.3,31.3 196.0,30.8 197.7,30.4 199.4,29.9 201.1,29.4 202.8,29.0 204.5,28.5 206.2,28.1"></polyline><text class="lab ta-m" x="164.5" y="322">B · 49 ref.</text><polyline class="curve cC" points="206.2,28.1 207.9,27.7 209.6,27.3 211.3,26.9 213.0,26.5 214.7,26.1 216.4,25.7 218.1,25.4 219.8,25.0 221.5,24.7 223.2,24.4 224.9,24.0 226.6,23.7 228.3,23.4 230.0,23.1 231.7,22.8 233.4,22.5 235.1,22.3 236.8,22.0 238.5,21.7 240.2,21.4 241.9,21.2 243.6,20.9 245.3,20.7 247.0,20.5 248.7,20.3 250.4,20.0 252.1,19.8 253.8,19.6 255.5,19.4 257.2,19.2 259.0,19.0 260.7,18.8 262.4,18.6 264.1,18.4 265.8,18.2 267.5,18.1 269.2,17.9 270.9,17.7 272.6,17.6 274.3,17.4 276.0,17.3 277.7,17.1 279.4,17.0 281.1,16.8 282.8,16.7 284.5,16.6 286.2,16.5 287.9,16.3 289.6,16.3 291.3,16.1 293.0,16.1 294.7,15.9 296.4,15.9 298.1,15.8 299.8,15.7 301.5,15.6 303.2,15.5 304.9,15.4 306.6,15.3 308.3,15.2 310.0,15.2 311.7,15.1 313.4,15.0 315.1,14.9 316.8,14.9 318.5,14.8 320.2,14.8 321.9,14.7 323.6,14.7 325.3,14.6 327.0,14.6 328.7,14.5 330.4,14.5 332.1,14.5 333.8,14.4 335.5,14.4 337.2,14.3 338.9,14.3 340.6,14.3 342.3,14.3 344.0,14.2 345.8,14.2 347.5,14.2 349.2,14.2 350.9,14.1 352.6,14.1 354.3,14.1 356.0,14.1 357.7,14.1 359.4,14.1 361.1,14.1 362.8,14.1 364.5,14.1 366.2,14.1 367.9,14.0 369.6,14.0 371.3,14.0 373.0,14.0 374.7,14.0 376.4,14.0 378.1,14.0 379.8,14.0 381.5,14.0 383.2,14.0 384.9,14.0 386.6,14.0 388.3,14.0 390.0,14.0"></polyline><text class="lab ta-m" x="298.1" y="322">C · 108 ref.</text><line class="base" x1="36" y1="300.0" x2="390" y2="300.0"></line><line class="vline" x1="37.7" y1="277.3" x2="37.7" y2="300.0"></line><circle class="dot" cx="37.7" cy="277.3" r="5.5"></circle></svg>
+<div class="tip" style="left:15%;top:30%"><div class="tt"><span class="tag tag-a">A</span>8N10W9</div>
+<dl><dt>Unidades</dt><dd class="num">18 070</dd><dt>% acumulada</dt><dd class="num">7,92 %</dd><dt>Classe calculada</dt><dd>A</dd><dt>ABCCOD fornecida</dt><dd>B</dd></dl>
+<div class="warn">A classe fornecida diverge da calculada</div></div></div>
+<p class="sent"><b>51 referências (25 %) concentram 80,5 % das unidades.</b> A ABCCOD fornecida coincide com a calculada em 112 de 208.</p></div>
+</section>
+<section class="lane" aria-label="Evidência para reorganizar as localizações">
+<h2 class="lane-h">Reorganizar as localizações<span class="bar"></span><span class="pn">PN2</span></h2>
+<div class="kpis k2">
+<button type="button" class="kpi"><div class="q"><span>O volume de cada referência está espalhado?</span><span class="pn">PN2</span></div>
+<div class="v num">42<small>localizações</small></div><div class="cmp"><span>6 corredores (mediana por referência)</span></div><div class="ctx">Só localizações do layout.</div><span class="more"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></button>
+<button type="button" class="kpi"><div class="q"><span>Que parte do armazém utilizável nunca é picada?</span><span class="pn">PN2</span></div>
+<div class="v num">29,2<small>%</small></div><div class="cmp"><span style="color:var(--text-3)">Sem comparação para este indicador</span></div><div class="ctx">De 1 692 localizações dos níveis 1–2 do layout.</div><span class="more"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></button>
+</div>
+<div class="panel grow"><div class="ph2"><h3>Que referências estão mais espalhadas?<span class="rule">Selecione uma para a abrir em Localizações</span></h3><span class="pn">PN2</span></div>
+<table class="tbl"><thead><tr><th>Referência</th><th style="width:38%"></th><th class="r"><button type="button">Localizações <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg></button></th><th class="r">Corredores</th><th style="width:24px"></th></tr></thead><tbody><tr><td><a href="#" aria-label="Ver 37VA62 em Localizações"><span class="tag tag-a" title="Classe A">A</span><span class="ref">37VA62</span></a></td>
+<td><span><span class="mini"><i style="width:100%"></i></span></span></td><td class="r"><span class="num" style="justify-content:flex-end">173</span></td><td class="r"><span class="num" style="justify-content:flex-end">9</span></td><td><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></td></tr><tr><td><a href="#" aria-label="Ver F7LULH em Localizações"><span class="tag tag-a" title="Classe A">A</span><span class="ref">F7LULH</span></a></td>
+<td><span><span class="mini"><i style="width:94%"></i></span></span></td><td class="r"><span class="num" style="justify-content:flex-end">163</span></td><td class="r"><span class="num" style="justify-content:flex-end">8</span></td><td><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></td></tr><tr><td><a href="#" aria-label="Ver 800OVF em Localizações"><span class="tag tag-b" title="Classe B">B</span><span class="ref">800OVF</span></a></td>
+<td><span><span class="mini"><i style="width:76%"></i></span></span></td><td class="r"><span class="num" style="justify-content:flex-end">131</span></td><td class="r"><span class="num" style="justify-content:flex-end">10</span></td><td><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></td></tr><tr><td><a href="#" aria-label="Ver HOUJQN em Localizações"><span class="tag tag-a" title="Classe A">A</span><span class="ref">HOUJQN</span></a></td>
+<td><span><span class="mini"><i style="width:73%"></i></span></span></td><td class="r"><span class="num" style="justify-content:flex-end">127</span></td><td class="r"><span class="num" style="justify-content:flex-end">6</span></td><td><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></td></tr><tr><td><a href="#" aria-label="Ver 70EPUK em Localizações"><span class="tag tag-b" title="Classe B">B</span><span class="ref">70EPUK</span></a></td>
+<td><span><span class="mini"><i style="width:67%"></i></span></span></td><td class="r"><span class="num" style="justify-content:flex-end">116</span></td><td class="r"><span class="num" style="justify-content:flex-end">8</span></td><td><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></td></tr><tr><td><a href="#" aria-label="Ver 05W6TK em Localizações"><span class="tag tag-a" title="Classe A">A</span><span class="ref">05W6TK</span></a></td>
+<td><span><span class="mini"><i style="width:67%"></i></span></span></td><td class="r"><span class="num" style="justify-content:flex-end">116</span></td><td class="r"><span class="num" style="justify-content:flex-end">11</span></td><td><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></td></tr><tr><td><a href="#" aria-label="Ver U8203G em Localizações"><span class="tag tag-b" title="Classe B">B</span><span class="ref">U8203G</span></a></td>
+<td><span><span class="mini"><i style="width:67%"></i></span></span></td><td class="r"><span class="num" style="justify-content:flex-end">116</span></td><td class="r"><span class="num" style="justify-content:flex-end">7</span></td><td><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></td></tr><tr><td><a href="#" aria-label="Ver HI2X6U em Localizações"><span class="tag tag-b" title="Classe B">B</span><span class="ref">HI2X6U</span></a></td>
+<td><span><span class="mini"><i style="width:65%"></i></span></span></td><td class="r"><span class="num" style="justify-content:flex-end">113</span></td><td class="r"><span class="num" style="justify-content:flex-end">7</span></td><td><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></td></tr></tbody></table>
+<p class="sent"><b>37VA62 está em 173 localizações</b>, 4 vezes a mediana (42).</p></div>
+</section>
+</div>
+<div class="strip">
+<div class="panel"><span class="t">Unidades por pedido <span class="pn">PN3</span></span><span class="bign num">6,99</span><span class="t">mediana <b class="num" style="color:var(--text)">2</b> · p90 <b class="num" style="color:var(--text)">13</b></span><span class="sep"></span><p class="lim"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>A média é puxada por poucos pedidos muito grandes (máx. 2 400 unidades). A mediana descreve melhor o pedido típico.</p></div>
+<div class="panel"><span class="t">Participação por setor</span><span class="bign num">100 %</span><span class="t">PF</span><span class="sep"></span><span class="t">Pedidos multissetor</span><span class="bign num">0 %</span><span class="sep"></span><p class="lim"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>Só existe o setor PF: estes dois indicadores não distinguem situações.</p></div>
+</div></main></div></body></html>

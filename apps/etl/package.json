@@ -1,0 +1,13 @@
+{
+  "name": "etl",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "etl": "docker compose -f ../../docker-compose.yml up -d --wait && node src/main.mjs",
+    "test": "node --env-file-if-exists=../../.env --test"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sistema visual · Armazém de calçado (mockup)</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><style>
+:root{
+  --bg:#0D0F12; --surface:#15181D; --surface-2:#1C2026; --surface-3:#242A31;
+  --line:#262B33; --line-strong:#363C46;
+  --text:#ECEEF2; --text-2:#AEB5BF; --text-3:#8A929E;
+  --accent:#FF8A3D; --accent-strong:#FFA466; --accent-ink:#1A0E05;
+  --accent-soft:rgba(255,138,61,.14); --accent-line:rgba(255,138,61,.5);
+  --abc-a:#C9D1FF; --abc-b:#8E9BF0; --abc-c:#6573CF;
+  --bar:#5F6773; --bar-hover:#7C8592;
+  --shadow:0 14px 32px -18px rgba(0,0,0,.75);
+  --r:10px; --r-sm:7px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --font:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[data-theme="light"]{
+  --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#F0F2F5; --surface-3:#E6E9EE;
+  --line:#E3E6EB; --line-strong:#CDD2D9;
+  --text:#14171C; --text-2:#4A525E; --text-3:#636B77;
+  --accent:#C2410C; --accent-strong:#9A3412; --accent-ink:#FFFFFF;
+  --accent-soft:rgba(194,65,12,.10); --accent-line:rgba(194,65,12,.45);
+  --abc-a:#26318A; --abc-b:#4D5BC2; --abc-c:#7884D6;
+  --bar:#7A828E; --bar-hover:#5C6470;
+  --shadow:0 14px 32px -20px rgba(20,23,28,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.45;
+  font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased;accent-color:var(--accent);caret-color:var(--accent)}
+::selection{background:var(--accent-soft);color:var(--text)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.num{font-variant-numeric:tabular-nums}
+
+/* shell */
+.app{display:flex;flex-wrap:wrap;min-height:1080px;width:100%}
+.side{flex:0 0 232px;background:var(--surface);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 8px}
+.brand-mark{width:26px;height:26px;border-radius:7px;background:var(--accent);display:grid;place-items:center}
+.brand-mark svg{width:16px;height:16px;stroke:var(--accent-ink)}
+.brand b{font-size:14px;font-weight:600;letter-spacing:-.01em;display:block}
+.brand span{font-size:12px;color:var(--text-3)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r-sm);color:var(--text-2);font-size:14px;
+  transition:background .18s var(--ease),color .18s var(--ease)}
+.nav a:hover{background:var(--surface-2);color:var(--text)}
+.nav a:active{background:var(--surface-3)}
+.nav a.on{background:var(--surface-2);color:var(--text);font-weight:500}
+.nav a.on svg{stroke:var(--accent)}
+.nav svg{width:18px;height:18px;flex:none}
+.nav .pnr{margin-left:auto;font-size:11px;color:var(--text-3)}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:14px 8px 0;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--text-3)}
+.side-foot .ok{display:flex;gap:8px;align-items:flex-start;color:var(--text-2)}
+.side-foot .ok svg{width:16px;height:16px;stroke:var(--accent);flex:none;margin-top:1px}
+.theme{display:flex;gap:4px;margin-top:4px}
+.theme button{flex:1;border:1px solid var(--line);background:transparent;border-radius:6px;padding:5px 0;font-size:12px;color:var(--text-3);cursor:pointer}
+.theme button.on{background:var(--surface-2);color:var(--text);border-color:var(--line-strong)}
+
+svg.i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+.main{flex:999 1 560px;min-width:0;padding:18px 28px 22px;display:flex;flex-direction:column;gap:14px}
+
+/* filtros */
+.filters{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12px;color:var(--text-3)}
+.input{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);
+  color:var(--text);font-size:14px;transition:border-color .18s var(--ease),background .18s var(--ease)}
+.input:hover{border-color:var(--line-strong)}
+.input svg{width:16px;height:16px;stroke:var(--text-3)}
+.input .ph{color:var(--text-3)}
+.seg{display:flex;height:36px;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;background:var(--surface-2)}
+.seg button{border:0;background:transparent;padding:0 13px;display:flex;align-items:center;gap:7px;cursor:pointer;color:var(--text-2);
+  border-right:1px solid var(--line);transition:background .18s var(--ease),color .18s var(--ease)}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--surface-3);color:var(--text)}
+.seg button.on{background:var(--accent-soft);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent-line)}
+.sw{width:9px;height:9px;border-radius:3px;display:inline-block}
+.sw-a{background:var(--abc-a)}.sw-b{background:var(--abc-b)}.sw-c{background:var(--abc-c)}
+.btn{height:36px;padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--line-strong);background:transparent;color:var(--text);
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;transition:background .18s var(--ease),transform .12s var(--ease),border-color .18s var(--ease)}
+.btn:hover{background:var(--surface-2)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:16px;height:16px}
+.btn-p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn-p:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
+.btn-g{border-color:transparent;color:var(--text-2)}
+.btn-g:hover{color:var(--text)}
+.filters .spacer{flex:1}
+.scope{font-size:12px;color:var(--text-3);display:flex;align-items:center;gap:6px}
+.scope svg{width:14px;height:14px}
+
+/* cabeçalho de página */
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.head h1{margin:0 0 4px;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.head p{margin:0;color:var(--text-2);font-size:14.5px;max-width:110ch}
+.head p b{color:var(--text);font-weight:600}
+.pn{display:inline-flex;align-items:center;height:20px;padding:0 7px;border:1px solid var(--line-strong);border-radius:999px;font-size:11px;
+  color:var(--text-3);font-weight:500;letter-spacing:.02em;white-space:nowrap;vertical-align:middle}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2)}
+.crumb a{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);transition:background .18s var(--ease)}
+.crumb a:hover{background:var(--surface-2);color:var(--text)}
+.crumb svg{width:14px;height:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 6px 0 12px;border-radius:999px;background:var(--accent-soft);
+  box-shadow:inset 0 0 0 1px var(--accent-line);color:var(--text);font-size:13px}
+.chip button{width:22px;height:22px;border-radius:999px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--text-2)}
+.chip button:hover{background:var(--surface-3);color:var(--text)}
+.chip svg{width:14px;height:14px}
+
+/* faixas de hipótese (lente: passar o rato numa faixa atenua as outras) */
+.lanes{display:grid;grid-template-columns:2fr 1.3fr 2fr;gap:16px;flex:1;min-height:0}
+.lane{display:flex;flex-direction:column;gap:10px;min-width:0;transition:opacity .22s var(--ease),filter .22s var(--ease)}
+.lanes:has(.lane:hover) .lane:not(:hover){opacity:.42;filter:saturate(.5)}
+.lane-h{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:600;color:var(--text-2);letter-spacing:.01em}
+.lane-h .bar{flex:1;height:1px;background:var(--line)}
+.lane-h .hint{font-weight:400;color:var(--text-3);font-size:12px}
+.kpis{display:grid;gap:10px}
+.k2{grid-template-columns:1fr 1fr}
+
+/* KPI */
+.kpi{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;padding:14px 16px 13px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r);cursor:pointer;transition:background .18s var(--ease),border-color .18s var(--ease),transform .22s var(--ease),box-shadow .22s var(--ease)}
+.kpi:hover{background:var(--surface-2);border-color:var(--line-strong);transform:translateY(-2px);box-shadow:var(--shadow)}
+.kpi:active{transform:translateY(0) scale(.995);background:var(--surface-3)}
+.kpi .q{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--text-2);line-height:1.3}
+.kpi .v{font-size:36px;line-height:1.05;font-weight:600;letter-spacing:-.03em;color:var(--text)}
+.kpi .v small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--text-2);margin-left:6px}
+.kpi .cmp{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-2)}
+.kpi .cmp svg{width:14px;height:14px}
+.kpi .cmp .d{color:var(--text);font-weight:600}
+.kpi .ctx{font-size:12px;color:var(--text-3);line-height:1.35}
+.kpi.hl{border-color:var(--accent-line)}
+.kpi .more{position:absolute;right:12px;bottom:11px;opacity:0;transform:translateX(-4px);transition:opacity .18s var(--ease),transform .18s var(--ease);color:var(--accent)}
+.kpi .more svg{width:16px;height:16px}
+.kpi:hover .more{opacity:1;transform:none}
+
+/* painéis */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.panel.grow{flex:1}
+.ph2{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ph2 h3{margin:0;font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-.005em;text-wrap:balance}
+.ph2 .rule{display:block;font-size:12px;color:var(--text-3);font-weight:400;margin-top:2px}
+.sent{margin:0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--text-2);line-height:1.45}
+.sent b{color:var(--text);font-weight:600}
+.lim{display:flex;gap:7px;align-items:flex-start;font-size:12px;color:var(--text-3);line-height:1.35;margin:0}
+.lim svg{width:14px;height:14px;flex:none;margin-top:1px}
+
+/* barras horizontais (HTML) */
+.hb{display:flex;flex-direction:column;flex:1;justify-content:space-evenly}
+.hb-row{display:grid;grid-template-columns:104px 1fr 128px;align-items:center;gap:10px;padding:4px 6px;margin:0 -6px;border-radius:6px;cursor:default;transition:background .15s var(--ease)}
+.hb-row:hover{background:var(--surface-2)}
+.hb-l{font-size:13px;color:var(--text-2)}
+.hb-t{height:18px;background:transparent;border-radius:0 4px 4px 0;position:relative}
+.hb-f{height:100%;background:var(--bar);border-radius:0 4px 4px 0;transition:background .15s var(--ease)}
+.hb-row:hover .hb-f{background:var(--bar-hover)}
+.hb-row.hl .hb-f{background:var(--accent)}
+.hb-v{font-size:13px;color:var(--text);text-align:right}
+.hb-v span{color:var(--text-3)}
+
+/* tabela de referências com barra e drill-through */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font-weight:500;color:var(--text-3);text-align:left;font-size:12px;padding:0 8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th.r,.tbl td.r{text-align:right}
+.tbl th button{border:0;background:none;padding:0;color:inherit;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+.tbl th button:hover{color:var(--text)}
+.tbl th svg{width:12px;height:12px}
+.tbl td{padding:0;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td > a,.tbl td > span{display:flex;align-items:center;gap:8px;padding:7px 8px;min-height:34px}
+.tbl tbody tr{transition:background .15s var(--ease)}
+.tbl tbody tr:hover{background:var(--surface-2)}
+.tbl tbody tr.sel{background:var(--accent-soft)}
+.tbl tbody tr.sel td:first-child a{color:var(--text);font-weight:600}
+.ref{font-weight:500;color:var(--text)}
+.tag{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;font-size:11px;font-weight:700;color:#0D0F12}
+.tag-a{background:var(--abc-a)}.tag-b{background:var(--abc-b)}.tag-c{background:var(--abc-c);color:#fff}
+[data-theme="light"] .tag-a,[data-theme="light"] .tag-b{color:#fff}[data-theme="light"] .tag-c{color:#0D0F12}
+.mini{flex:1;height:8px;border-radius:0 3px 3px 0;background:transparent;min-width:60px}
+.mini i{display:block;height:100%;background:var(--bar);border-radius:0 3px 3px 0;transition:background .15s var(--ease)}
+.tbl tbody tr:hover .mini i{background:var(--bar-hover)}
+.tbl tbody tr.sel .mini i{background:var(--accent)}
+.go{opacity:0;transform:translateX(-4px);transition:opacity .15s var(--ease),transform .15s var(--ease);color:var(--accent);display:inline-flex}
+.go svg{width:16px;height:16px}
+.tbl tbody tr:hover .go{opacity:1;transform:none}
+
+/* gráficos SVG */
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{fill:var(--text-3);font-size:12px;font-family:var(--font)}
+.chart .lab{fill:var(--text-2);font-size:12.5px}
+.chart .val{fill:var(--text);font-size:12.5px;font-weight:600}
+.chart .ta-m{text-anchor:middle}.chart .ta-e{text-anchor:end}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .base{stroke:var(--line-strong);stroke-width:1}
+.chart .ref80{stroke:var(--text-3);stroke-width:1;stroke-dasharray:4 4}
+.chart g.b{cursor:pointer}
+.chart g.b path{fill:var(--bar);transition:fill .15s var(--ease)}
+.chart g.b:hover path{fill:var(--bar-hover)}
+.chart g.b.hl path{fill:var(--accent)}
+.chart g.b.hl:hover path{fill:var(--accent-strong)}
+.chart g.b.sel path{fill:var(--accent)}
+.chart g.b .hit{fill:transparent}
+.chart g.b:hover .hit{fill:var(--surface-2)}
+.chart .hatch-line{stroke:var(--bar);stroke-width:2}
+.chart g.b.part path.fillp{fill:url(#hatch)}
+.chart g.b.part path{fill:var(--surface-3)}
+.chart .curve{fill:none;stroke-width:2.5;stroke-linejoin:round}
+.chart .cA{stroke:var(--abc-a)}.chart .cB{stroke:var(--abc-b)}.chart .cC{stroke:var(--abc-c)}
+.chart .aA{fill:var(--abc-a);opacity:.13}.chart .aB{fill:var(--abc-b);opacity:.13}.chart .aC{fill:var(--abc-c);opacity:.13}
+.chart .dot{fill:var(--accent);stroke:var(--surface);stroke-width:3}
+.chart .vline{stroke:var(--accent-line);stroke-width:1;stroke-dasharray:3 3}
+.chart .spark{fill:none;stroke:var(--text-2);stroke-width:2;stroke-linejoin:round}
+.chart .spk-dot{fill:var(--text-2)}
+.chart .spk-hl{fill:var(--accent);stroke:var(--surface);stroke-width:2.5}
+.chart .brk{stroke:var(--accent-line);stroke-width:1.5;fill:none}
+.chart .brk-t{fill:var(--accent);font-weight:600;font-size:12.5px}
+
+/* tooltip */
+.tipwrap{position:relative}
+.tip{position:absolute;z-index:5;min-width:208px;padding:10px 12px;background:var(--surface-3);border:1px solid var(--line-strong);border-radius:8px;box-shadow:var(--shadow);font-size:12.5px;pointer-events:none}
+.tip .tt{font-weight:600;color:var(--text);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.tip dl{margin:0;display:grid;grid-template-columns:auto auto;gap:3px 14px}
+.tip dt{color:var(--text-3)}
+.tip dd{margin:0;text-align:right;color:var(--text)}
+.tip .warn{margin-top:7px;padding-top:7px;border-top:1px solid var(--line-strong);color:var(--accent);font-size:12px}
+
+/* legendas */
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--text-2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend b{color:var(--text);font-weight:600}
+.hatchsw{width:12px;height:12px;border-radius:3px;background:repeating-linear-gradient(135deg,var(--bar) 0 2px,var(--surface-3) 2px 5px)}
+
+/* faixa de contexto */
+.strip{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.strip .panel{flex-direction:row;align-items:center;gap:16px;padding:11px 16px}
+.strip .t{font-size:13px;color:var(--text-2);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.strip .bign{font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--text)}
+.strip .sep{width:1px;align-self:stretch;background:var(--line)}
+.strip .lim{flex:1}
+
+/* grelhas de página */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-4k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.grid-3k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cols{display:grid;gap:14px;flex:1;min-height:0}
+
+/* comparação e qualidade */
+.cmpt{width:100%;border-collapse:collapse;font-size:13px}
+.cmpt th{font-weight:500;color:var(--text-3);font-size:12px;text-align:right;padding:0 0 6px;border-bottom:1px solid var(--line)}
+.cmpt th:first-child{text-align:left}
+.cmpt td{padding:8px 0;border-bottom:1px solid var(--line);text-align:right;color:var(--text)}
+.cmpt td:first-child{text-align:left;color:var(--text-2)}
+.cmpt tr:last-child td{border-bottom:0}
+.delta{display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.delta svg{width:13px;height:13px}
+.recon{display:flex;flex-direction:column;gap:8px}
+.recon .row{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;font-size:13px;color:var(--text-2)}
+.recon .row b{color:var(--text);text-align:right;font-weight:600}
+.recon .tr{height:12px;border-radius:0 4px 4px 0;background:var(--bar)}
+.recon .tr.alt{background:var(--text-3)}
+.limits{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--text-2)}
+.limits li{display:flex;gap:8px;align-items:flex-start}
+.limits svg{width:15px;height:15px;flex:none;margin-top:2px;stroke:var(--text-3)}
+.limits b{color:var(--text);font-weight:600}
+
+/* painel de detalhe (Localizações) */
+.detail{border-color:var(--accent-line)}
+.detail .dh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.detail .dh h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact{background:var(--surface-2);border-radius:8px;padding:10px 12px}
+.fact span{display:block;font-size:12px;color:var(--text-3)}
+.fact b{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.fact small{font-size:12px;color:var(--text-2);margin-left:4px}
+.loclist{display:flex;flex-direction:column}
+.loclist a{display:grid;grid-template-columns:90px 1fr 44px 18px;gap:10px;align-items:center;padding:7px 8px;margin:0 -8px;border-radius:6px;font-size:13px;transition:background .15s var(--ease)}
+.loclist a:hover{background:var(--surface-2)}
+.loclist a .mini{min-width:0}
+.loclist a:hover .go{opacity:1;transform:none}
+.sub{font-size:12px;color:var(--text-3);margin:0}
+
+/* sistema */
+.sys-sw{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.sws{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.sws i{display:block;height:54px}
+.sws div{padding:8px 10px;font-size:12px;color:var(--text-2)}
+.sws code{display:block;color:var(--text);font-size:12px}
+.state-row{display:flex;gap:12px;align-items:stretch}
+.state-row > div{flex:1;display:flex;flex-direction:column;gap:6px}
+.state-row .cap{font-size:12px;color:var(--text-3)}
+.force-hover{background:var(--surface-2)!important;border-color:var(--line-strong)!important;transform:translateY(-2px);box-shadow:var(--shadow)}
+.force-active{background:var(--surface-3)!important;transform:scale(.995)}
+.force-focus{outline:2px solid var(--accent);outline-offset:2px}
+</style></head><body><div class="app" style="display:block"><main class="main" style="padding:28px 32px"><header class="head"><div><h1>Sistema visual · tokens e estados</h1><p>Uma família (Geist), números tabulares, cinzentos frios, <b>um só destaque laranja</b> para prioridade e seleção, ABC em três tons de anil sem conotação de bom/mau. Todos os pares validados para WCAG AA no fundo de painel.</p></div></header>
+<div class="sys-sw" style="grid-template-columns:repeat(6,1fr)"><div class="sws"><i style="background:var(--bg)"></i><div><code>--bg</code>#0D0F12 · Fundo</div></div><div class="sws"><i style="background:var(--surface)"></i><div><code>--surface</code>#15181D · Painel</div></div><div class="sws"><i style="background:var(--surface-2)"></i><div><code>--surface-2</code>#1C2026 · Hover · inputs</div></div><div class="sws"><i style="background:var(--line)"></i><div><code>--line</code>#262B33 · Linhas</div></div><div class="sws"><i style="background:var(--text-3)"></i><div><code>--text-3</code>#8A929E · Texto discreto · 5,7:1</div></div><div class="sws"><i style="background:var(--text)"></i><div><code>--text</code>#ECEEF2 · Texto · 15,3:1</div></div><div class="sws"><i style="background:var(--accent)"></i><div><code>--accent</code>#FF8A3D · Destaque · 7,6:1</div></div><div class="sws"><i style="background:var(--bar)"></i><div><code>--bar</code>#5F6773 · Barra neutra · 3,1:1</div></div><div class="sws"><i style="background:var(--abc-a)"></i><div><code>--abc-a</code>#C9D1FF · ABC · A</div></div><div class="sws"><i style="background:var(--abc-b)"></i><div><code>--abc-b</code>#8E9BF0 · ABC · B</div></div><div class="sws"><i style="background:var(--abc-c)"></i><div><code>--abc-c</code>#6573CF · ABC · C · 4,2:1</div></div><div class="sws"><i style="background:var(--accent-soft)"></i><div><code>--accent-soft</code>rgba(255,138,61,.14) · Seleção (fundo)</div></div></div>
+<div class="panel"><div class="ph2"><h3>KPI · estados<span class="rule">Repouso · passar o rato (sobe 2 px, sombra, seta) · clique (afunda) · foco de teclado</span></h3></div>
+<div class="state-row"><div><span class="cap">Repouso</span><button type="button" class="kpi " style="width:100%"><div class="q"><span>Quantos pedidos tem cada onda?</span><span class="pn">PN1</span></div><div class="v num">4,07<small>pedidos/onda</small></div><div class="cmp"><span class="delta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg><span class="d">−13,6 %</span></span><span>set 3,75 vs ago 4,34</span></div><div class="ctx">Pedidos distintos.</div><span class="more" style=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></button></div><div><span class="cap">Hover</span><button type="button" class="kpi force-hover" style="width:100%"><div class="q"><span>Quantos pedidos tem cada onda?</span><span class="pn">PN1</span></div><div class="v num">4,07<small>pedidos/onda</small></div><div class="cmp"><span class="delta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg><span class="d">−13,6 %</span></span><span>set 3,75 vs ago 4,34</span></div><div class="ctx">Pedidos distintos.</div><span class="more" style="opacity:1;transform:none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></button></div><div><span class="cap">Clique</span><button type="button" class="kpi force-active" style="width:100%"><div class="q"><span>Quantos pedidos tem cada onda?</span><span class="pn">PN1</span></div><div class="v num">4,07<small>pedidos/onda</small></div><div class="cmp"><span class="delta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg><span class="d">−13,6 %</span></span><span>set 3,75 vs ago 4,34</span></div><div class="ctx">Pedidos distintos.</div><span class="more" style=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></button></div><div><span class="cap">Foco</span><button type="button" class="kpi force-focus" style="width:100%"><div class="q"><span>Quantos pedidos tem cada onda?</span><span class="pn">PN1</span></div><div class="v num">4,07<small>pedidos/onda</small></div><div class="cmp"><span class="delta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg><span class="d">−13,6 %</span></span><span>set 3,75 vs ago 4,34</span></div><div class="ctx">Pedidos distintos.</div><span class="more" style=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></button></div></div></div>
+<div class="grid-2">
+<div class="panel"><div class="ph2"><h3>Barras · estados<span class="rule">Neutra · hover (clareia) · destaque/seleção (laranja) · mês parcial (tracejado)</span></h3></div>
+<svg class="chart" viewBox="0 0 700 190" role="img" aria-label="Gráfico de colunas"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-line" x1="0" y1="0" x2="0" y2="6"></line></pattern></defs><line class="grid" x1="44" y1="156.0" x2="696" y2="156.0"></line><text class="ta-e" x="36" y="160.0">0</text><line class="grid" x1="44" y1="89.0" x2="696" y2="89.0"></line><text class="ta-e" x="36" y="93.0">50</text><line class="grid" x1="44" y1="22.0" x2="696" y2="22.0"></line><text class="ta-e" x="36" y="26.0">100</text><line class="base" x1="44" y1="156" x2="696" y2="156"></line><g class="b"><title>repouso: 60</title><rect class="hit" x="44.0" y="22" width="162.0" height="134" rx="6"></rect><path d="M69.9,156.0 V79.6 Q69.9,75.6 73.9,75.6 H176.1 Q180.1,75.6 180.1,79.6 V156.0 Z"></path><text class="lab ta-m" x="125.0" y="175">repouso</text></g><g class="b"><title>hover: 60</title><rect class="hit" x="206.0" y="22" width="162.0" height="134" rx="6"></rect><path d="M231.9,156.0 V79.6 Q231.9,75.6 235.9,75.6 H338.1 Q342.1,75.6 342.1,79.6 V156.0 Z"></path><text class="lab ta-m" x="287.0" y="175">hover</text></g><g class="b hl"><title>destaque: 80</title><rect class="hit" x="368.0" y="22" width="162.0" height="134" rx="6"></rect><path d="M393.9,156.0 V52.8 Q393.9,48.8 397.9,48.8 H500.1 Q504.1,48.8 504.1,52.8 V156.0 Z"></path><text class="lab ta-m" x="449.0" y="175">destaque</text></g><g class="b part"><title>parcial: 45</title><rect class="hit" x="530.0" y="22" width="162.0" height="134" rx="6"></rect><path d="M555.9,156.0 V99.7 Q555.9,95.7 559.9,95.7 H662.1 Q666.1,95.7 666.1,99.7 V156.0 Z"></path><path class="fillp" d="M555.9,156.0 V99.7 Q555.9,95.7 559.9,95.7 H662.1 Q666.1,95.7 666.1,99.7 V156.0 Z"></path><text class="lab ta-m" x="611.0" y="175">parcial</text></g></svg></div>
+<div class="panel"><div class="ph2"><h3>Tipografia<span class="rule">Escala fixa, razão ≈1,2 · Geist 400/500/600</span></h3></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="font-size:36px;font-weight:600;letter-spacing:-.03em" class="num">4,07 <span style="font-size:15px;color:var(--text-2);font-weight:500;letter-spacing:0">valor de KPI · 36/600</span></div>
+<div style="font-size:24px;font-weight:600;letter-spacing:-.02em">Pergunta da página · 24/600</div>
+<div style="font-size:15px;font-weight:600">Pergunta do gráfico · 15/600</div>
+<div style="font-size:14px;color:var(--text-2)">Texto e frases de interpretação · 14 e 13/400</div>
+<div style="font-size:12px;color:var(--text-3)">Rótulos, regras e limitações · 12/400</div></div></div>
+</div>
+<div class="grid-2">
+<div class="panel"><div class="ph2"><h3>Controlos<span class="rule">Botão principal · secundário · segmentado ABC · chip de seleção</span></h3></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-p">Aplicar filtros</button><button type="button" class="btn">Ver as 625 ondas<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button><div class="seg"><button type="button">Todas</button><button type="button" class="on"><i class="sw sw-a"></i>A</button><button type="button"><i class="sw sw-b"></i>B</button><button type="button"><i class="sw sw-c"></i>C</button></div><span class="chip">Seleção: referência 37VA62<button type="button" aria-label="Limpar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></span></div></div>
+<div class="panel"><div class="ph2"><h3>Movimento<span class="rule">Só estado, nunca decoração</span></h3></div>
+<ul class="limits"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span><b>150–220 ms</b>, cubic-bezier(.16,1,.3,1) em hover, clique e seleção.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span><b>Lente de hipótese:</b> passar o rato numa faixa da Principal atenua as outras duas (opacidade .42).</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span><b>Drill-down e drill-through:</b> a linha ou barra mostra uma seta laranja antes do clique.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span>Respeitar <b>prefers-reduced-motion</b>: sem translações, só cor.</span></li></ul></div>
+</div></main></div></body></html>

@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tendência e qualidade dos dados · Armazém de calçado (mockup)</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><style>
+:root{
+  --bg:#0D0F12; --surface:#15181D; --surface-2:#1C2026; --surface-3:#242A31;
+  --line:#262B33; --line-strong:#363C46;
+  --text:#ECEEF2; --text-2:#AEB5BF; --text-3:#8A929E;
+  --accent:#FF8A3D; --accent-strong:#FFA466; --accent-ink:#1A0E05;
+  --accent-soft:rgba(255,138,61,.14); --accent-line:rgba(255,138,61,.5);
+  --abc-a:#C9D1FF; --abc-b:#8E9BF0; --abc-c:#6573CF;
+  --bar:#5F6773; --bar-hover:#7C8592;
+  --shadow:0 14px 32px -18px rgba(0,0,0,.75);
+  --r:10px; --r-sm:7px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --font:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[data-theme="light"]{
+  --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#F0F2F5; --surface-3:#E6E9EE;
+  --line:#E3E6EB; --line-strong:#CDD2D9;
+  --text:#14171C; --text-2:#4A525E; --text-3:#636B77;
+  --accent:#C2410C; --accent-strong:#9A3412; --accent-ink:#FFFFFF;
+  --accent-soft:rgba(194,65,12,.10); --accent-line:rgba(194,65,12,.45);
+  --abc-a:#26318A; --abc-b:#4D5BC2; --abc-c:#7884D6;
+  --bar:#7A828E; --bar-hover:#5C6470;
+  --shadow:0 14px 32px -20px rgba(20,23,28,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.45;
+  font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased;accent-color:var(--accent);caret-color:var(--accent)}
+::selection{background:var(--accent-soft);color:var(--text)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.num{font-variant-numeric:tabular-nums}
+
+/* shell */
+.app{display:flex;flex-wrap:wrap;min-height:1080px;width:100%}
+.side{flex:0 0 232px;background:var(--surface);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 8px}
+.brand-mark{width:26px;height:26px;border-radius:7px;background:var(--accent);display:grid;place-items:center}
+.brand-mark svg{width:16px;height:16px;stroke:var(--accent-ink)}
+.brand b{font-size:14px;font-weight:600;letter-spacing:-.01em;display:block}
+.brand span{font-size:12px;color:var(--text-3)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r-sm);color:var(--text-2);font-size:14px;
+  transition:background .18s var(--ease),color .18s var(--ease)}
+.nav a:hover{background:var(--surface-2);color:var(--text)}
+.nav a:active{background:var(--surface-3)}
+.nav a.on{background:var(--surface-2);color:var(--text);font-weight:500}
+.nav a.on svg{stroke:var(--accent)}
+.nav svg{width:18px;height:18px;flex:none}
+.nav .pnr{margin-left:auto;font-size:11px;color:var(--text-3)}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:14px 8px 0;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--text-3)}
+.side-foot .ok{display:flex;gap:8px;align-items:flex-start;color:var(--text-2)}
+.side-foot .ok svg{width:16px;height:16px;stroke:var(--accent);flex:none;margin-top:1px}
+.theme{display:flex;gap:4px;margin-top:4px}
+.theme button{flex:1;border:1px solid var(--line);background:transparent;border-radius:6px;padding:5px 0;font-size:12px;color:var(--text-3);cursor:pointer}
+.theme button.on{background:var(--surface-2);color:var(--text);border-color:var(--line-strong)}
+
+svg.i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+.main{flex:999 1 560px;min-width:0;padding:18px 28px 22px;display:flex;flex-direction:column;gap:14px}
+
+/* filtros */
+.filters{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12px;color:var(--text-3)}
+.input{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);
+  color:var(--text);font-size:14px;transition:border-color .18s var(--ease),background .18s var(--ease)}
+.input:hover{border-color:var(--line-strong)}
+.input svg{width:16px;height:16px;stroke:var(--text-3)}
+.input .ph{color:var(--text-3)}
+.seg{display:flex;height:36px;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;background:var(--surface-2)}
+.seg button{border:0;background:transparent;padding:0 13px;display:flex;align-items:center;gap:7px;cursor:pointer;color:var(--text-2);
+  border-right:1px solid var(--line);transition:background .18s var(--ease),color .18s var(--ease)}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--surface-3);color:var(--text)}
+.seg button.on{background:var(--accent-soft);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent-line)}
+.sw{width:9px;height:9px;border-radius:3px;display:inline-block}
+.sw-a{background:var(--abc-a)}.sw-b{background:var(--abc-b)}.sw-c{background:var(--abc-c)}
+.btn{height:36px;padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--line-strong);background:transparent;color:var(--text);
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;transition:background .18s var(--ease),transform .12s var(--ease),border-color .18s var(--ease)}
+.btn:hover{background:var(--surface-2)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:16px;height:16px}
+.btn-p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn-p:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
+.btn-g{border-color:transparent;color:var(--text-2)}
+.btn-g:hover{color:var(--text)}
+.filters .spacer{flex:1}
+.scope{font-size:12px;color:var(--text-3);display:flex;align-items:center;gap:6px}
+.scope svg{width:14px;height:14px}
+
+/* cabeçalho de página */
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.head h1{margin:0 0 4px;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.head p{margin:0;color:var(--text-2);font-size:14.5px;max-width:110ch}
+.head p b{color:var(--text);font-weight:600}
+.pn{display:inline-flex;align-items:center;height:20px;padding:0 7px;border:1px solid var(--line-strong);border-radius:999px;font-size:11px;
+  color:var(--text-3);font-weight:500;letter-spacing:.02em;white-space:nowrap;vertical-align:middle}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2)}
+.crumb a{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);transition:background .18s var(--ease)}
+.crumb a:hover{background:var(--surface-2);color:var(--text)}
+.crumb svg{width:14px;height:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 6px 0 12px;border-radius:999px;background:var(--accent-soft);
+  box-shadow:inset 0 0 0 1px var(--accent-line);color:var(--text);font-size:13px}
+.chip button{width:22px;height:22px;border-radius:999px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--text-2)}
+.chip button:hover{background:var(--surface-3);color:var(--text)}
+.chip svg{width:14px;height:14px}
+
+/* faixas de hipótese (lente: passar o rato numa faixa atenua as outras) */
+.lanes{display:grid;grid-template-columns:2fr 1.3fr 2fr;gap:16px;flex:1;min-height:0}
+.lane{display:flex;flex-direction:column;gap:10px;min-width:0;transition:opacity .22s var(--ease),filter .22s var(--ease)}
+.lanes:has(.lane:hover) .lane:not(:hover){opacity:.42;filter:saturate(.5)}
+.lane-h{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:600;color:var(--text-2);letter-spacing:.01em}
+.lane-h .bar{flex:1;height:1px;background:var(--line)}
+.lane-h .hint{font-weight:400;color:var(--text-3);font-size:12px}
+.kpis{display:grid;gap:10px}
+.k2{grid-template-columns:1fr 1fr}
+
+/* KPI */
+.kpi{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;padding:14px 16px 13px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r);cursor:pointer;transition:background .18s var(--ease),border-color .18s var(--ease),transform .22s var(--ease),box-shadow .22s var(--ease)}
+.kpi:hover{background:var(--surface-2);border-color:var(--line-strong);transform:translateY(-2px);box-shadow:var(--shadow)}
+.kpi:active{transform:translateY(0) scale(.995);background:var(--surface-3)}
+.kpi .q{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--text-2);line-height:1.3}
+.kpi .v{font-size:36px;line-height:1.05;font-weight:600;letter-spacing:-.03em;color:var(--text)}
+.kpi .v small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--text-2);margin-left:6px}
+.kpi .cmp{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-2)}
+.kpi .cmp svg{width:14px;height:14px}
+.kpi .cmp .d{color:var(--text);font-weight:600}
+.kpi .ctx{font-size:12px;color:var(--text-3);line-height:1.35}
+.kpi.hl{border-color:var(--accent-line)}
+.kpi .more{position:absolute;right:12px;bottom:11px;opacity:0;transform:translateX(-4px);transition:opacity .18s var(--ease),transform .18s var(--ease);color:var(--accent)}
+.kpi .more svg{width:16px;height:16px}
+.kpi:hover .more{opacity:1;transform:none}
+
+/* painéis */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.panel.grow{flex:1}
+.ph2{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ph2 h3{margin:0;font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-.005em;text-wrap:balance}
+.ph2 .rule{display:block;font-size:12px;color:var(--text-3);font-weight:400;margin-top:2px}
+.sent{margin:0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--text-2);line-height:1.45}
+.sent b{color:var(--text);font-weight:600}
+.lim{display:flex;gap:7px;align-items:flex-start;font-size:12px;color:var(--text-3);line-height:1.35;margin:0}
+.lim svg{width:14px;height:14px;flex:none;margin-top:1px}
+
+/* barras horizontais (HTML) */
+.hb{display:flex;flex-direction:column;flex:1;justify-content:space-evenly}
+.hb-row{display:grid;grid-template-columns:104px 1fr 128px;align-items:center;gap:10px;padding:4px 6px;margin:0 -6px;border-radius:6px;cursor:default;transition:background .15s var(--ease)}
+.hb-row:hover{background:var(--surface-2)}
+.hb-l{font-size:13px;color:var(--text-2)}
+.hb-t{height:18px;background:transparent;border-radius:0 4px 4px 0;position:relative}
+.hb-f{height:100%;background:var(--bar);border-radius:0 4px 4px 0;transition:background .15s var(--ease)}
+.hb-row:hover .hb-f{background:var(--bar-hover)}
+.hb-row.hl .hb-f{background:var(--accent)}
+.hb-v{font-size:13px;color:var(--text);text-align:right}
+.hb-v span{color:var(--text-3)}
+
+/* tabela de referências com barra e drill-through */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font-weight:500;color:var(--text-3);text-align:left;font-size:12px;padding:0 8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th.r,.tbl td.r{text-align:right}
+.tbl th button{border:0;background:none;padding:0;color:inherit;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+.tbl th button:hover{color:var(--text)}
+.tbl th svg{width:12px;height:12px}
+.tbl td{padding:0;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td > a,.tbl td > span{display:flex;align-items:center;gap:8px;padding:7px 8px;min-height:34px}
+.tbl tbody tr{transition:background .15s var(--ease)}
+.tbl tbody tr:hover{background:var(--surface-2)}
+.tbl tbody tr.sel{background:var(--accent-soft)}
+.tbl tbody tr.sel td:first-child a{color:var(--text);font-weight:600}
+.ref{font-weight:500;color:var(--text)}
+.tag{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;font-size:11px;font-weight:700;color:#0D0F12}
+.tag-a{background:var(--abc-a)}.tag-b{background:var(--abc-b)}.tag-c{background:var(--abc-c);color:#fff}
+[data-theme="light"] .tag-a,[data-theme="light"] .tag-b{color:#fff}[data-theme="light"] .tag-c{color:#0D0F12}
+.mini{flex:1;height:8px;border-radius:0 3px 3px 0;background:transparent;min-width:60px}
+.mini i{display:block;height:100%;background:var(--bar);border-radius:0 3px 3px 0;transition:background .15s var(--ease)}
+.tbl tbody tr:hover .mini i{background:var(--bar-hover)}
+.tbl tbody tr.sel .mini i{background:var(--accent)}
+.go{opacity:0;transform:translateX(-4px);transition:opacity .15s var(--ease),transform .15s var(--ease);color:var(--accent);display:inline-flex}
+.go svg{width:16px;height:16px}
+.tbl tbody tr:hover .go{opacity:1;transform:none}
+
+/* gráficos SVG */
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{fill:var(--text-3);font-size:12px;font-family:var(--font)}
+.chart .lab{fill:var(--text-2);font-size:12.5px}
+.chart .val{fill:var(--text);font-size:12.5px;font-weight:600}
+.chart .ta-m{text-anchor:middle}.chart .ta-e{text-anchor:end}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .base{stroke:var(--line-strong);stroke-width:1}
+.chart .ref80{stroke:var(--text-3);stroke-width:1;stroke-dasharray:4 4}
+.chart g.b{cursor:pointer}
+.chart g.b path{fill:var(--bar);transition:fill .15s var(--ease)}
+.chart g.b:hover path{fill:var(--bar-hover)}
+.chart g.b.hl path{fill:var(--accent)}
+.chart g.b.hl:hover path{fill:var(--accent-strong)}
+.chart g.b.sel path{fill:var(--accent)}
+.chart g.b .hit{fill:transparent}
+.chart g.b:hover .hit{fill:var(--surface-2)}
+.chart .hatch-line{stroke:var(--bar);stroke-width:2}
+.chart g.b.part path.fillp{fill:url(#hatch)}
+.chart g.b.part path{fill:var(--surface-3)}
+.chart .curve{fill:none;stroke-width:2.5;stroke-linejoin:round}
+.chart .cA{stroke:var(--abc-a)}.chart .cB{stroke:var(--abc-b)}.chart .cC{stroke:var(--abc-c)}
+.chart .aA{fill:var(--abc-a);opacity:.13}.chart .aB{fill:var(--abc-b);opacity:.13}.chart .aC{fill:var(--abc-c);opacity:.13}
+.chart .dot{fill:var(--accent);stroke:var(--surface);stroke-width:3}
+.chart .vline{stroke:var(--accent-line);stroke-width:1;stroke-dasharray:3 3}
+.chart .spark{fill:none;stroke:var(--text-2);stroke-width:2;stroke-linejoin:round}
+.chart .spk-dot{fill:var(--text-2)}
+.chart .spk-hl{fill:var(--accent);stroke:var(--surface);stroke-width:2.5}
+.chart .brk{stroke:var(--accent-line);stroke-width:1.5;fill:none}
+.chart .brk-t{fill:var(--accent);font-weight:600;font-size:12.5px}
+
+/* tooltip */
+.tipwrap{position:relative}
+.tip{position:absolute;z-index:5;min-width:208px;padding:10px 12px;background:var(--surface-3);border:1px solid var(--line-strong);border-radius:8px;box-shadow:var(--shadow);font-size:12.5px;pointer-events:none}
+.tip .tt{font-weight:600;color:var(--text);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.tip dl{margin:0;display:grid;grid-template-columns:auto auto;gap:3px 14px}
+.tip dt{color:var(--text-3)}
+.tip dd{margin:0;text-align:right;color:var(--text)}
+.tip .warn{margin-top:7px;padding-top:7px;border-top:1px solid var(--line-strong);color:var(--accent);font-size:12px}
+
+/* legendas */
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--text-2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend b{color:var(--text);font-weight:600}
+.hatchsw{width:12px;height:12px;border-radius:3px;background:repeating-linear-gradient(135deg,var(--bar) 0 2px,var(--surface-3) 2px 5px)}
+
+/* faixa de contexto */
+.strip{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.strip .panel{flex-direction:row;align-items:center;gap:16px;padding:11px 16px}
+.strip .t{font-size:13px;color:var(--text-2);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.strip .bign{font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--text)}
+.strip .sep{width:1px;align-self:stretch;background:var(--line)}
+.strip .lim{flex:1}
+
+/* grelhas de página */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-4k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.grid-3k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cols{display:grid;gap:14px;flex:1;min-height:0}
+
+/* comparação e qualidade */
+.cmpt{width:100%;border-collapse:collapse;font-size:13px}
+.cmpt th{font-weight:500;color:var(--text-3);font-size:12px;text-align:right;padding:0 0 6px;border-bottom:1px solid var(--line)}
+.cmpt th:first-child{text-align:left}
+.cmpt td{padding:8px 0;border-bottom:1px solid var(--line);text-align:right;color:var(--text)}
+.cmpt td:first-child{text-align:left;color:var(--text-2)}
+.cmpt tr:last-child td{border-bottom:0}
+.delta{display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.delta svg{width:13px;height:13px}
+.recon{display:flex;flex-direction:column;gap:8px}
+.recon .row{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;font-size:13px;color:var(--text-2)}
+.recon .row b{color:var(--text);text-align:right;font-weight:600}
+.recon .tr{height:12px;border-radius:0 4px 4px 0;background:var(--bar)}
+.recon .tr.alt{background:var(--text-3)}
+.limits{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--text-2)}
+.limits li{display:flex;gap:8px;align-items:flex-start}
+.limits svg{width:15px;height:15px;flex:none;margin-top:2px;stroke:var(--text-3)}
+.limits b{color:var(--text);font-weight:600}
+
+/* painel de detalhe (Localizações) */
+.detail{border-color:var(--accent-line)}
+.detail .dh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.detail .dh h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact{background:var(--surface-2);border-radius:8px;padding:10px 12px}
+.fact span{display:block;font-size:12px;color:var(--text-3)}
+.fact b{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.fact small{font-size:12px;color:var(--text-2);margin-left:4px}
+.loclist{display:flex;flex-direction:column}
+.loclist a{display:grid;grid-template-columns:90px 1fr 44px 18px;gap:10px;align-items:center;padding:7px 8px;margin:0 -8px;border-radius:6px;font-size:13px;transition:background .15s var(--ease)}
+.loclist a:hover{background:var(--surface-2)}
+.loclist a .mini{min-width:0}
+.loclist a:hover .go{opacity:1;transform:none}
+.sub{font-size:12px;color:var(--text-3);margin:0}
+
+/* sistema */
+.sys-sw{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.sws{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.sws i{display:block;height:54px}
+.sws div{padding:8px 10px;font-size:12px;color:var(--text-2)}
+.sws code{display:block;color:var(--text);font-size:12px}
+.state-row{display:flex;gap:12px;align-items:stretch}
+.state-row > div{flex:1;display:flex;flex-direction:column;gap:6px}
+.state-row .cap{font-size:12px;color:var(--text-3)}
+.force-hover{background:var(--surface-2)!important;border-color:var(--line-strong)!important;transform:translateY(-2px);box-shadow:var(--shadow)}
+.force-active{background:var(--surface-3)!important;transform:scale(.995)}
+.force-focus{outline:2px solid var(--accent);outline-offset:2px}
+</style></head><body><div class="app"><aside class="side" aria-label="Navegação">
+<div class="brand"><div class="brand-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg></div><div><b>Armazém de calçado</b><span>Operações · picking</span></div></div>
+<nav class="nav" aria-label="Páginas"><a href="principal.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg><span>Principal</span><span class="pnr">PN1–3</span></a><a href="ondas.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path></svg><span>Ondas</span><span class="pnr">PN1</span></a><a href="localizacoes.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"></path><path d="M6 18h12"></path><path d="M6 14h12"></path><rect x="6" y="10" width="12" height="12"></rect></svg><span>Localizações</span><span class="pnr">PN2</span></a><a href="tendencia.html" class="on" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg><span>Tendência e qualidade</span><span class="pnr">PN4</span></a></nav>
+<div class="side-foot">
+<div class="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><span>Verificado em pandas: 0 diferenças em 11 931 campos</span></div>
+<div>Dados de 05/01 a 19/10/2023<br>Data de criação do pedido</div>
+<div>122 370 linhas · 0 rejeitadas</div>
+<div class="theme" role="group" aria-label="Tema"><button type="button" class="on">Escuro</button><button type="button">Claro</button></div>
+</div></aside><main class="main"><form class="filters" aria-label="Filtros">
+<div class="field"><label for="f-per">Período · data de criação do pedido</label><div class="input" id="f-per"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path></svg><span>05/01/2023 – 19/10/2023</span></div></div>
+<div class="field"><label for="f-prod">Produto</label><div class="input" id="f-prod" style="width:230px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span class="ph">Todas as referências</span></div></div>
+<div class="field"><label>Classe ABC</label><div class="seg" role="group" aria-label="Classe ABC"><button type="button" class="on" aria-pressed="true">Todas</button><button type="button"><i class="sw sw-a"></i>A</button><button type="button"><i class="sw sw-b"></i>B</button><button type="button"><i class="sw sw-c"></i>C</button></div></div>
+<button type="button" class="btn btn-p">Aplicar filtros</button>
+<button type="button" class="btn btn-g">Limpar</button>
+<div class="spacer"></div>
+<button type="button" class="btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>A que gráficos se aplica cada filtro?</button>
+</form>
+<header class="head"><div><h1>A operação está a ficar mais exigente? <span class="pn">PN4</span></h1>
+<p><b>Em setembro, o pedido ficou maior, não mais frequente:</b> +2,6 % de pedidos por dia com atividade e +26 % de unidades por dia face a agosto.</p></div>
+<div class="crumb" aria-label="Nível da série"><span>Nível</span><a href="#" class="on" style="background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent-line);color:var(--text)">Mês</a><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><a href="#">Semana</a><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><a href="#">Dia</a></div></header>
+<div class="cols" style="grid-template-columns:1.6fr 1fr;grid-template-rows:auto 1fr">
+<div class="panel"><div class="ph2"><h3>Os pedidos estão a aumentar ao longo do tempo?<span class="rule">Pedidos por dia com atividade · clique num mês para ver as semanas</span></h3><span class="pn">PN4</span></div>
+<div class="tipwrap"><svg class="chart" viewBox="0 0 1060 330" role="img" aria-label="Gráfico de colunas"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-line" x1="0" y1="0" x2="0" y2="6"></line></pattern></defs><line class="grid" x1="44" y1="284.0" x2="1056" y2="284.0"></line><text class="ta-e" x="36" y="288.0">0</text><line class="grid" x1="44" y1="218.5" x2="1056" y2="218.5"></line><text class="ta-e" x="36" y="222.5">100</text><line class="grid" x1="44" y1="153.0" x2="1056" y2="153.0"></line><text class="ta-e" x="36" y="157.0">200</text><line class="grid" x1="44" y1="87.5" x2="1056" y2="87.5"></line><text class="ta-e" x="36" y="91.5">300</text><line class="grid" x1="44" y1="22.0" x2="1056" y2="22.0"></line><text class="ta-e" x="36" y="26.0">400</text><line class="base" x1="44" y1="284" x2="1056" y2="284"></line><g class="b part"><title>jan: 207,2</title><rect class="hit" x="44.0" y="22" width="100.8" height="262" rx="6"></rect><path d="M60.1,284.0 V152.3 Q60.1,148.3 64.1,148.3 H124.7 Q128.7,148.3 128.7,152.3 V284.0 Z"></path><path class="fillp" d="M60.1,284.0 V152.3 Q60.1,148.3 64.1,148.3 H124.7 Q128.7,148.3 128.7,152.3 V284.0 Z"></path><text class="val ta-m" x="94.4" y="141.3">207,2</text><text class="lab ta-m" x="94.4" y="303">jan</text><text class="ta-m" x="94.4" y="318">19 dias</text></g><g class="b"><title>fev: 245,8</title><rect class="hit" x="144.8" y="22" width="100.8" height="262" rx="6"></rect><path d="M160.9,284.0 V127.0 Q160.9,123.0 164.9,123.0 H225.5 Q229.5,123.0 229.5,127.0 V284.0 Z"></path><text class="val ta-m" x="195.2" y="116.0">245,8</text><text class="lab ta-m" x="195.2" y="303">fev</text><text class="ta-m" x="195.2" y="318">19 dias</text></g><g class="b"><title>mar: 189,9</title><rect class="hit" x="245.6" y="22" width="100.8" height="262" rx="6"></rect><path d="M261.7,284.0 V163.6 Q261.7,159.6 265.7,159.6 H326.3 Q330.3,159.6 330.3,163.6 V284.0 Z"></path><text class="val ta-m" x="296.0" y="152.6">189,9</text><text class="lab ta-m" x="296.0" y="303">mar</text><text class="ta-m" x="296.0" y="318">17 dias</text></g><g class="b"><title>abr: 203,6</title><rect class="hit" x="346.4" y="22" width="100.8" height="262" rx="6"></rect><path d="M362.5,284.0 V154.6 Q362.5,150.6 366.5,150.6 H427.1 Q431.1,150.6 431.1,154.6 V284.0 Z"></path><text class="val ta-m" x="396.8" y="143.6">203,6</text><text class="lab ta-m" x="396.8" y="303">abr</text><text class="ta-m" x="396.8" y="318">16 dias</text></g><g class="b"><title>mai: 195</title><rect class="hit" x="447.2" y="22" width="100.8" height="262" rx="6"></rect><path d="M463.3,284.0 V160.3 Q463.3,156.3 467.3,156.3 H527.9 Q531.9,156.3 531.9,160.3 V284.0 Z"></path><text class="val ta-m" x="497.6" y="149.3">195</text><text class="lab ta-m" x="497.6" y="303">mai</text><text class="ta-m" x="497.6" y="318">19 dias</text></g><g class="b"><title>jun: 131,4</title><rect class="hit" x="548.0" y="22" width="100.8" height="262" rx="6"></rect><path d="M564.1,284.0 V201.9 Q564.1,197.9 568.1,197.9 H628.7 Q632.7,197.9 632.7,201.9 V284.0 Z"></path><text class="val ta-m" x="598.4" y="190.9">131,4</text><text class="lab ta-m" x="598.4" y="303">jun</text><text class="ta-m" x="598.4" y="318">21 dias</text></g><g class="b"><title>jul: 147,7</title><rect class="hit" x="648.8" y="22" width="100.8" height="262" rx="6"></rect><path d="M664.9,284.0 V191.3 Q664.9,187.3 668.9,187.3 H729.5 Q733.5,187.3 733.5,191.3 V284.0 Z"></path><text class="val ta-m" x="699.2" y="180.3">147,7</text><text class="lab ta-m" x="699.2" y="303">jul</text><text class="ta-m" x="699.2" y="318">18 dias</text></g><g class="b"><title>ago: 167,6</title><rect class="hit" x="749.6" y="22" width="100.8" height="262" rx="6"></rect><path d="M765.7,284.0 V178.2 Q765.7,174.2 769.7,174.2 H830.3 Q834.3,174.2 834.3,178.2 V284.0 Z"></path><text class="val ta-m" x="800.0" y="167.2">167,6</text><text class="lab ta-m" x="800.0" y="303">ago</text><text class="ta-m" x="800.0" y="318">21 dias</text></g><g class="b hl"><title>set: 171,9</title><rect class="hit" x="850.4" y="22" width="100.8" height="262" rx="6"></rect><path d="M866.5,284.0 V175.4 Q866.5,171.4 870.5,171.4 H931.1 Q935.1,171.4 935.1,175.4 V284.0 Z"></path><text class="val ta-m" x="900.8" y="164.4">171,9</text><text class="lab ta-m" x="900.8" y="303">set</text><text class="ta-m" x="900.8" y="318">15 dias</text></g><g class="b part"><title>out: 178,4</title><rect class="hit" x="951.2" y="22" width="100.8" height="262" rx="6"></rect><path d="M967.3,284.0 V171.1 Q967.3,167.1 971.3,167.1 H1031.9 Q1035.9,167.1 1035.9,171.1 V284.0 Z"></path><path class="fillp" d="M967.3,284.0 V171.1 Q967.3,167.1 971.3,167.1 H1031.9 Q1035.9,167.1 1035.9,171.1 V284.0 Z"></path><text class="val ta-m" x="1001.6" y="160.1">178,4</text><text class="lab ta-m" x="1001.6" y="303">out</text><text class="ta-m" x="1001.6" y="318">13 dias</text></g></svg>
+<div class="tip" style="left:58%;top:-2%"><div class="tt">Setembro de 2023</div><dl><dt>Pedidos por dia</dt><dd class="num">171,9</dd><dt>Pedidos</dt><dd class="num">2 579</dd><dt>Dias com atividade</dt><dd class="num">15</dd></dl><div class="warn">Clique para ver as semanas</div></div></div>
+<div class="legend"><span><i class="hatchsw"></i>Mês parcial: janeiro começa a 05/01, outubro termina a 19/10</span><span>Data de criação do pedido</span></div></div>
+<div class="panel"><div class="ph2"><h3>Como está o último mês face ao anterior?<span class="rule">Setembro vs agosto · totais por dia com atividade, rácios sem normalizar</span></h3><span class="pn">PN4</span></div>
+<table class="cmpt"><thead><tr><th>Indicador</th><th>ago</th><th>set</th><th>Variação</th></tr></thead><tbody><tr><td>Pedidos por dia com atividade</td><td class="num">167,6</td><td class="num">171,9</td><td><span class="delta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>+2,6 %</span></td></tr><tr><td>Unidades por dia com atividade</td><td class="num">1 105</td><td class="num">1 396</td><td><span class="delta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>+26,3 %</span></td></tr><tr><td>Unidades por pedido</td><td class="num">6,59</td><td class="num">8,12</td><td><span class="delta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>+23,2 %</span></td></tr><tr><td>Pedidos por onda</td><td class="num">4,34</td><td class="num">3,75</td><td><span class="delta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>−13,6 %</span></td></tr></tbody></table>
+<p class="lim"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>Meses com 13 a 21 dias com atividade: comparar totais mensais criaria falsas quedas.</p></div>
+<div class="grid-2" style="min-height:0">
+<div class="panel"><div class="ph2"><h3>O pedido está a ficar maior?<span class="rule">Unidades por pedido, por mês</span></h3><span class="pn">PN4</span></div><svg class="chart" viewBox="0 0 520 330" role="img" aria-label="Unidades por pedido por mês"><line class="grid" x1="34" y1="308.0" x2="508" y2="308.0"></line><text class="ta-e" x="28" y="312.0">4</text><line class="grid" x1="34" y1="163.0" x2="508" y2="163.0"></line><text class="ta-e" x="28" y="167.0">7</text><line class="grid" x1="34" y1="18.0" x2="508" y2="18.0"></line><text class="ta-e" x="28" y="22.0">10</text><polyline class="spark" points="34.0,226.3 86.7,258.7 139.3,114.2 192.0,177.5 244.7,85.7 297.3,91.0 350.0,166.9 402.7,182.8 455.3,108.9 508.0,150.4"></polyline><circle class="spk-dot" cx="34.0" cy="226.3" r="2.5"><title>jan: 5,7</title></circle><text class="ta-m" x="34.0" y="326">jan</text><circle class="spk-dot" cx="86.7" cy="258.7" r="2.5"><title>fev: 5,0</title></circle><text class="ta-m" x="86.7" y="326">fev</text><circle class="spk-dot" cx="139.3" cy="114.2" r="2.5"><title>mar: 8,0</title></circle><text class="ta-m" x="139.3" y="326">mar</text><circle class="spk-dot" cx="192.0" cy="177.5" r="2.5"><title>abr: 6,7</title></circle><text class="ta-m" x="192.0" y="326">abr</text><circle class="spk-dot" cx="244.7" cy="85.7" r="2.5"><title>mai: 8,6</title></circle><text class="ta-m" x="244.7" y="326">mai</text><circle class="spk-dot" cx="297.3" cy="91.0" r="2.5"><title>jun: 8,5</title></circle><text class="ta-m" x="297.3" y="326">jun</text><circle class="spk-dot" cx="350.0" cy="166.9" r="2.5"><title>jul: 6,9</title></circle><text class="ta-m" x="350.0" y="326">jul</text><circle class="spk-dot" cx="402.7" cy="182.8" r="2.5"><title>ago: 6,6</title></circle><text class="ta-m" x="402.7" y="326">ago</text><circle class="spk-hl" cx="455.3" cy="108.9" r="5"></circle><text class="val ta-m" x="455.3" y="98.9">8,1</text><text class="ta-m" x="455.3" y="326">set</text><circle class="spk-dot" cx="508.0" cy="150.4" r="2.5"><title>out: 7,3</title></circle><text class="ta-m" x="508.0" y="326">out</text></svg></div>
+<div class="panel"><div class="ph2"><h3>A onda está a ficar maior?<span class="rule">Pedidos por onda, por mês</span></h3><span class="pn">PN4</span></div><svg class="chart" viewBox="0 0 520 330" role="img" aria-label="Pedidos por onda por mês"><line class="grid" x1="34" y1="308.0" x2="508" y2="308.0"></line><text class="ta-e" x="28" y="312.0">3</text><line class="grid" x1="34" y1="163.0" x2="508" y2="163.0"></line><text class="ta-e" x="28" y="167.0">4,5</text><line class="grid" x1="34" y1="18.0" x2="508" y2="18.0"></line><text class="ta-e" x="28" y="22.0">6</text><polyline class="spark" points="34.0,144.6 86.7,93.4 139.3,242.3 192.0,191.0 244.7,256.8 297.3,261.6 350.0,216.2 402.7,178.5 455.3,235.5 508.0,204.6"></polyline><circle class="spk-dot" cx="34.0" cy="144.6" r="2.5"><title>jan: 4,7</title></circle><text class="ta-m" x="34.0" y="326">jan</text><circle class="spk-dot" cx="86.7" cy="93.4" r="2.5"><title>fev: 5,2</title></circle><text class="ta-m" x="86.7" y="326">fev</text><circle class="spk-dot" cx="139.3" cy="242.3" r="2.5"><title>mar: 3,7</title></circle><text class="ta-m" x="139.3" y="326">mar</text><circle class="spk-dot" cx="192.0" cy="191.0" r="2.5"><title>abr: 4,2</title></circle><text class="ta-m" x="192.0" y="326">abr</text><circle class="spk-dot" cx="244.7" cy="256.8" r="2.5"><title>mai: 3,5</title></circle><text class="ta-m" x="244.7" y="326">mai</text><circle class="spk-dot" cx="297.3" cy="261.6" r="2.5"><title>jun: 3,5</title></circle><text class="ta-m" x="297.3" y="326">jun</text><circle class="spk-dot" cx="350.0" cy="216.2" r="2.5"><title>jul: 4,0</title></circle><text class="ta-m" x="350.0" y="326">jul</text><circle class="spk-dot" cx="402.7" cy="178.5" r="2.5"><title>ago: 4,3</title></circle><text class="ta-m" x="402.7" y="326">ago</text><circle class="spk-hl" cx="455.3" cy="235.5" r="5"></circle><text class="val ta-m" x="455.3" y="225.5">3,8</text><text class="ta-m" x="455.3" y="326">set</text><circle class="spk-dot" cx="508.0" cy="204.6" r="2.5"><title>out: 4,1</title></circle><text class="ta-m" x="508.0" y="326">out</text></svg></div>
+</div>
+<div style="display:grid;grid-template-rows:auto 1fr;gap:14px;min-height:0">
+<div class="panel"><div class="ph2"><h3>As encomendas e o picking dizem o mesmo?<span class="rule">Unidades em cada fonte · calculado pela API</span></h3><span class="pn">PN4</span></div>
+<div class="recon"><div class="row"><span>Encomendadas</span><div class="tr" style="width:100%"></div><b class="num">228 195</b></div>
+<div class="row"><span>Picadas</span><div class="tr alt" style="width:94.3%"></div><b class="num">215 192</b></div></div>
+<p class="sent"><b>13 003 unidades (5,7 %) sem picking correspondente.</b> 77 ondas não têm picking (745 unidades).</p></div>
+<div class="panel"><h3 style="margin:0;font-size:15px;font-weight:600">O que não podemos concluir dos dados?</h3>
+<ul class="limits">
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span><b>Um só setor (PF):</b> participação e multissetor não distinguem situações.</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span><b>11 % dos picks fora do layout</b> (RC-01): ficam num balde separado.</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span><b>A única data é a de criação do pedido</b>, não a do picking.</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span><b>A ABCCOD fornecida</b> só coincide com a calculada em 112 de 208 referências.</span></li>
+</ul></div>
+</div>
+</div></main></div></body></html>
